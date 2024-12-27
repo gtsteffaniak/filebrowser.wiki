@@ -151,7 +151,7 @@ Regardless of whether a user has API permissions, anyone can visit the swagger p
 
 ![image](https://github.com/user-attachments/assets/12abd1f6-21d3-4437-98ed-9b0da6cf2c73)
 
-When using the API outside of swagger, you will need to set the API token as a bearer token authentication type. This means the authorization header will look like `Authorization: Bearer <token>`. For example in Postman:
+When using the API outside of Swagger, you will need to set the API token as a bearer token authentication type. This means the authorization header will look like `Authorization: Bearer <token>`. For example in Postman:
 
 Successful Request:
 
@@ -174,7 +174,7 @@ configuration options and other help.
 
 ## Migration from the original filebrowser
 
-I would recommend that you start fresh without reusing the database. However, 
+I think you should start fresh without reusing the database. However, 
 If you want to migrate your existing database to FileBrowser Quantum, 
 visit the [migration 
 readme](./docs/migration.md)
@@ -232,4 +232,4 @@ Chromecast support            | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
 
 ## Roadmap
 
-see [Roadmap Page](./docs/roadmap.md)
+see [Roadmap Wiki](./docs/roadmap.md)
