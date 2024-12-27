@@ -1,4 +1,3 @@
-# Q&A topics
 
 ## When will there be a stable release?
 
