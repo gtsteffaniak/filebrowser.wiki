@@ -1,7 +1,5 @@
 
 ## Upcoming 0.3.x releases, ordered by priority:
-  - Bring Themes and Branding back. 
-  - openoffice support https://github.com/filebrowser/filebrowser/pull/2954
   - More filetype previews: eg. raw img, office, photoshop, vector, 3d files.
   - Introduce jobs as replacement to runners.
     - Add Job status to the sidebar
@@ -21,10 +19,6 @@
 ## Upcoming 0.4.x release:
   - Support for multiple filesystem sources https://github.com/filebrowser/filebrowser/issues/2514
   - Onboarding process to add sources and configure them on first run.
-  - More indexing flexability
-    - option not to index hidden files/folders
-    - options folders to include/exclude from indexing
-    - implement more indexing runners for more efficienct filesystem watching
   - tags support
 
 ## Stable release (v1.0.0) - Planned 2025:
