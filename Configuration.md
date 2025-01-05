@@ -1,6 +1,5 @@
 ## Installation
 
-
 ## Install
 
 Using docker:
@@ -66,6 +65,38 @@ Not using docker (not recommended), download your binary from releases and run w
 ./filebrowser -c <config.yaml or other /path/to/config.yaml>
 ```
 
+## Example frontend config:
+```
+frontend:
+  name: "Your custom name"
+  disableDefaultLinks: true
+  externalLinks:
+    - text: "Your custom link"
+      url: "https://example.com"
+```
+
+## Example advanced source config:
+```
+server:
+  port: 80
+  sources:
+    - name: "default"
+      path: "/mnt/folder"
+      config:
+        ignoreHidden: true
+        ignoreZeroSizeFolders: true
+        exclude:
+          files:
+            - "/myfile.txt"
+            - "/subfolder/another.txt"
+          folders:
+            - "/subfolder/ignoreMe"
+          fileEndsWith:
+            - ".zip"
+            - ".tar.gz"
+            - "-hidden.jpg"
+```
+
 ## All possible configurations
 
 Here is an expanded config file which includes all possible configurations:
@@ -88,6 +119,7 @@ server:
   log: "stdout"
   database: "/database/database.db"
   root: "/srv"
+  sources: 
 auth:
   adminUsername: admin
   adminPassword: admin
@@ -101,9 +133,12 @@ auth:
   signup: false
 frontend:
   name: ""
-  disableExternal: false
+  disableDefaultLinks: false
   disableUsedPercentage: true
-  files: ""
+  externalLinks:
+    - text: "Your custom link"
+      url: "https://example.com"
+      title: "this text appears when hovering over link"
   color: ""
 userDefaults:
   settingsAllowed: true
@@ -112,9 +147,6 @@ userDefaults:
   locale: "en"
   viewMode: ""
   singleClick: true
-  sorting:
-    by: ""
-    asc: true
   permissions:
     admin: true
     execute: true
@@ -124,6 +156,7 @@ userDefaults:
     delete: true
     share: true
     download: true
+    api: true
   hideDotfiles: false
   dateFormat: false
 ```
@@ -140,6 +173,7 @@ server:
   database: database.db
   log: stdout
   root: /srv
+  sources:
 auth:
   adminUsername: admin
   adminPassword: admin
@@ -149,7 +183,6 @@ auth:
 userDefaults:
   settingsAllowed: true
   darkMode: false
-  scope: ""
   locale: "en"
   scope: "."
   lockPassword: false
@@ -161,6 +194,7 @@ userDefaults:
     delete: true
     share: true
     download: true
+    api: false
 ```
 
 ## About each configuration
