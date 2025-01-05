@@ -87,12 +87,12 @@ server:
         ignoreZeroSizeFolders: true
         exclude:
           files:
-            - "/myfile.txt"
+            - "/myfile.txt" # for example, corresponds to "/mnt/folder/myfile.txt"
             - "/subfolder/another.txt"
           folders:
             - "/subfolder/ignoreMe"
           fileEndsWith:
-            - ".zip"
+            - ".zip" # excludes any files that end with ".zip"
             - ".tar.gz"
             - "-hidden.jpg"
 ```
