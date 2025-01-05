@@ -119,7 +119,7 @@ server:
   log: "stdout"
   database: "/database/database.db"
   root: "/srv"
-  sources: 
+  sources: # optional only needed for custom index configuration, can use root still for default index config.
 auth:
   adminUsername: admin
   adminPassword: admin
