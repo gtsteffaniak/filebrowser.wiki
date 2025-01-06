@@ -184,6 +184,6 @@ Here is an example:
 
 ### Can I disable the index and still use FileBrowser Quantum?
 
-You can disable the index by setting `indexing: false` in your config file. You will still be able to browse your files, but the search will not work and you may run into issues as it's not intended to be used without indexing.
+You can disable the index by specifying a source config and setting `disabled: true` in the source config. You will still be able to browse your files, but the search will not work and you may run into issues as it's not intended to be used without indexing.
 
 I'm not sure why you would run it like this, if you have a good reason please open an issue request on how you would like it to work -- and why you would run it without the index.
