@@ -14,8 +14,14 @@ but you will need to follow the following process:
 5. If you are not using docker, just make sure you run filebrowser -c
    filebrowser.yml and have a valid filebrowser config.
 
+## Things that won't work on successful migration
 
-Note: share links will not work and will need to be re-created after migration.
+* share links need to be re-created
+* runners (not supported yet)
+* rules (not supported yet)
+* branding needs to be re-created
+* theme needs to be re-created
+
 
 The filebrowser Quantum application should run with the same user and rules that
 you have from the original. But keep in mind the differences that may not work 
