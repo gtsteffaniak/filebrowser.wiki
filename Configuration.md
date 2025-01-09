@@ -239,6 +239,9 @@ userDefaults:
 
 - `UserHomeBasePath`: String to define user home directory base path. Default: `""`
 
+- `externalUrl`: String to define a domain and potentially additional subpath for shared links to use. Example "https://mydomain.com/", Default: `""`
+
+
 ### Auth configuration settings
 
 - `recaptcha`:
