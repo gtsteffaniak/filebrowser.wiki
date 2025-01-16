@@ -8,13 +8,13 @@ This version of filebrowser comes with a robust logger built-in that offers a va
 
 By default, if nothing is configured, the logger writes all **INFO**, **ERROR**, **WARNING**, and **API** events to the stdout with colors enabled.
 
-The above default means you will see text logs in the terminal where you run the program like you would expect. 
+The above default means you will see text logs in the terminal where you run the program as you would expect. 
 
-On windows or certain terminal prompts, colors may not work and you may see `\033[0m` text show up -- this indicates your terminal does not support colors and you would want to configure a logger with colors disabled to fix this.
+On Windows or certain terminal prompts, colors may not work and you may see `\033[0m` text show up -- this indicates your terminal does not support colors and you would want to configure a logger with colors disabled to fix this.
 
 ## Can I log to a file?
 
-Yes! You can log to *a file* or multiple different files each with their own settings. Do you want errors to go to `errors.log` or API event logs to go to `apievents.log` you can do that!
+Yes! You can log to *a file* or multiple different files each with its own settings. If you want errors to go to `errors.log` or API event logs to go to `apievents.log` you can do that!
 
 ## How do I configure a custom logger?
 
@@ -25,7 +25,7 @@ This would **only** log to file (not stdout)
 server:
   logging:
     - output: "path/to/targetfile.log" # or "stdout"
-      level: "info" # or "debug", "error", "api"
+      levels: "info" # or "debug", "error", "warning"
 ```
 
 This example would **only** log to stdout. (disables colors/api logs)
@@ -33,7 +33,7 @@ This example would **only** log to stdout. (disables colors/api logs)
 server:
   logging:
     - noColors: true
-      noApi: true
+      apiLevels: disabled
 ```
 
 This example would log to terminal (without api events) and also send error-level logs to errors.log (except API errors) and api logs to api-events.log
@@ -41,34 +41,26 @@ This example would log to terminal (without api events) and also send error-leve
 server:
   logging:
     - output: stdout
-      noApi: true
+      levels: info|warning|error # multiple allowed
+      apiLevels: disabled
     - output: "api-events.log"
-      level: api
+      levels: disabled # disables logging regular events
       noColors: true
     - output: "errors.log"
-      level: error
-      noApi: true
+      levels: error|warning # only logs errors and warnings
+      apiLevels: disabled # don't log API stuff
       noColors: true
 ```
 
 # Can I log a specific level and not others?
 
-It depends. Log levels are hierarchical , meaning any level lower than the chosen will get logged. 
-
-Here are the levels:
+Yes! You can specify exactly which logs you want to see, all of these are acceptable:
 
 ```
-	DISABLED LogLevel = 0
-	ERROR    LogLevel = 1
-	FATAL    LogLevel = 1
-	WARNING  LogLevel = 2
-	INFO     LogLevel = 3
-	DEBUG    LogLevel = 4
-	API      LogLevel = 10
+levels: info|warning error,debug # notice you can split by certain characters such as space or comma
+apiLevels: "info|warning|error" # no debug level log for api
 ```
 
-This means if you set your log level to ERROR, you will see only ERROR and FATAL logs, but nothing greater.
+Some special conditions:
 
-If you set your level to WARNING, you will see WARNING and ERROR/FATAL. And so on.
-
-However, for API log level logs have their own special rules and you can specify exactly which API messages you want to log.
+"FATAL" logs are considered errors.
