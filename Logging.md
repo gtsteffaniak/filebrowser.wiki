@@ -25,7 +25,7 @@ This would **only** log to file (not stdout)
 server:
   logging:
     - output: "path/to/targetfile.log" # or "stdout"
-      levels: "info" # or "debug", "error", "warning"
+      levels: "info"                   # or "debug", "error", "warning"
 ```
 
 This example would **only** log to stdout. (disables colors/api logs)
@@ -44,11 +44,11 @@ server:
       levels: info|warning|error # multiple allowed
       apiLevels: disabled
     - output: "api-events.log"
-      levels: disabled # disables logging regular events
+      levels: disabled           # disables logging regular events
       noColors: true
     - output: "errors.log"
-      levels: error|warning # only logs errors and warnings
-      apiLevels: disabled # don't log API stuff
+      levels: error|warning      # only logs errors and warnings
+      apiLevels: disabled        # don't log API stuff
       noColors: true
 ```
 
@@ -57,8 +57,8 @@ server:
 Yes! You can specify exactly which logs you want to see, all of these are acceptable:
 
 ```
-levels: info|warning error,debug # notice you can split by certain characters such as space or comma
-apiLevels: "info|warning|error" # no debug level log for api
+levels: info|warning error,debug  # notice you can split by certain characters such as space or comma
+apiLevels: "info|warning|error"   # no debug level log for api
 ```
 
 ### Some special conditions:
