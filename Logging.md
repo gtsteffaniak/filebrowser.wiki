@@ -6,7 +6,7 @@ This version of filebrowser comes with a robust logger built-in that offers a va
 
 ## Do I need to configure the logger?
 
-By default, if nothing is configured, the logger writes all **INFO**, **ERROR**, **WARNING**, and **API** events to the stdout with colors enabled.
+No need - by default if nothing is configured the logger writes all **INFO**, **ERROR**, **WARNING**, and **API** events to the stdout with colors enabled.
 
 The above default means you will see text logs in the terminal where you run the program as you would expect. 
 
