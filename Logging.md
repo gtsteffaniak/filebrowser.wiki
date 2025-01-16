@@ -10,7 +10,7 @@ By default, if nothing is configured, the logger writes all **INFO**, **ERROR**,
 
 The above default means you will see text logs in the terminal where you run the program as you would expect. 
 
-On Windows or certain terminal prompts, colors may not work and you may see `\033[0m` text show up -- this indicates your terminal does not support colors and you would want to configure a logger with colors disabled to fix this.
+On Windows or certain terminal prompts, colors may not work and you may see `033[0m` text show up -- this indicates your terminal does not support colors and you would want to configure a logger with colors disabled to fix this.
 
 ## Can I log to a file?
 
@@ -52,7 +52,7 @@ server:
       noColors: true
 ```
 
-# Can I log a specific level and not others?
+## Can I log a specific level and not others?
 
 Yes! You can specify exactly which logs you want to see, all of these are acceptable:
 
@@ -61,6 +61,14 @@ levels: info|warning error,debug # notice you can split by certain characters su
 apiLevels: "info|warning|error" # no debug level log for api
 ```
 
-Some special conditions:
+### Some special conditions:
 
-"FATAL" logs are considered errors.
+"FATAL" logs are considered errors, it's not a level you can specify. FATAL logs always print to console as well (there will only be one since it kills the program)
+
+## Can I specify a json format log?
+
+Not yet.
+
+## Debug logging
+
+Debug logs are available by adding "debug" to the level config. These logs also print the exact line that caused the log events for all log types, not just debug.
