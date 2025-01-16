@@ -41,7 +41,7 @@ This example would log to terminal (without api events) and also send error-leve
 server:
   logging:
     - output: stdout
-      disableApi: true
+      noApi: true
     - output: "api-events.log"
       level: api
       noColors: true
