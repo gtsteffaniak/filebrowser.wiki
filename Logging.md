@@ -36,7 +36,7 @@ server:
       noApi: true
 ```
 
-This example would log to terminal (without api events) and also send error-level logs to errors.log and api logs to api-events.log
+This example would log to terminal (without api events) and also send error-level logs to errors.log (except API errors) and api logs to api-events.log
 ```
 server:
   logging:
@@ -47,5 +47,28 @@ server:
       noColors: true
     - output: "errors.log"
       level: error
+      noApi: true
       noColors: true
 ```
+
+# Can I log a specific level and not others?
+
+It depends. Log levels are hierarchical , meaning any level lower than the chosen will get logged. 
+
+Here are the levels:
+
+```
+	DISABLED LogLevel = 0
+	ERROR    LogLevel = 1
+	FATAL    LogLevel = 1
+	WARNING  LogLevel = 2
+	INFO     LogLevel = 3
+	DEBUG    LogLevel = 4
+	API      LogLevel = 10
+```
+
+This means if you set your log level to ERROR, you will see only ERROR and FATAL logs, but nothing greater.
+
+If you set your level to WARNING, you will see WARNING and ERROR/FATAL. And so on.
+
+However, for API log level logs have their own special rules and you can specify exactly which API messages you want to log.
