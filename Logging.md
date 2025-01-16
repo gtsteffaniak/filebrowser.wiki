@@ -2,6 +2,8 @@
 
 This version of filebrowser comes with a robust logger built-in that offers a variety of features.
 
+> Note: this requires `v0.4.0` or later
+
 ## Do I need to configure the logger?
 
 By default, if nothing is configured, the logger writes all **INFO**, **ERROR**, **WARNING**, and **API** events to the stdout with colors enabled.
@@ -12,7 +14,7 @@ On windows or certain terminal prompts, colors may not work and you may see `\03
 
 ## Can I log to a file?
 
-Yes! You can log to *a file* or multiple different files each with their own settings. Do you want errors to go to `errors.log` or API event logs to go to "apievents.log` you can do that!
+Yes! You can log to *a file* or multiple different files each with their own settings. Do you want errors to go to `errors.log` or API event logs to go to `apievents.log` you can do that!
 
 ## How do I configure a custom logger?
 
