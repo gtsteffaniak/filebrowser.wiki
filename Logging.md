@@ -10,7 +10,7 @@ By default, if nothing is configured, the logger writes all **INFO**, **ERROR**,
 
 The above default means you will see text logs in the terminal where you run the program as you would expect. 
 
-On Windows or certain terminal prompts, colors may not work and you may see `033[0m` text show up -- this indicates your terminal does not support colors and you would want to configure a logger with colors disabled to fix this.
+> Note: On Windows or certain terminal prompts, colors may not work and you may see `033[0m` text show up -- this indicates your terminal does not support colors and you would want to configure a logger with colors disabled to fix this.
 
 ## Can I log to a file?
 
