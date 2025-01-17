@@ -24,9 +24,6 @@
   - Support for multiple filesystem sources https://github.com/filebrowser/filebrowser/issues/2514
   - Onboarding process to add sources and configure them on the first run.
   - tags support
-  - Once under the hood changes for things like multiple sources, jobs support, etc
-  - More robust backend and frontend testing
-
 
 ## Unplanned feature possibilities:
   - Add tools to the sidebar
