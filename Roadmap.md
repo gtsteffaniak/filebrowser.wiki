@@ -4,7 +4,10 @@
     - more image previews: raw image, photoshop, vector
     - office previews via onlyoffice integration
     - support 3d files previews
-
+  - more sign-in support
+    - LDAP
+    - 2FA
+    - SSO
   - Introduce jobs as replacements to runners.
     - Add Job status to the sidebar
     - index status.
@@ -15,10 +18,7 @@
     - file access
     - download count
     - last login
-  - more sign-in support
-    - LDAP
-    - 2FA
-    - SSO
+
 
 ## Available for Stable release (v1.0.0) - Planned 2025:
   - Support for multiple filesystem sources https://github.com/filebrowser/filebrowser/issues/2514
