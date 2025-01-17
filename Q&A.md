@@ -39,9 +39,13 @@ Right now, just me as a personal hobby and some small contributions from the com
 
 I'm not looking for contributors at the moment, but if you want to me a contributor feel free to email me at info@quantumx-apps.com to see about getting contributor access.
 
-## Are there plans to charge for this product?
+## Are there plans to charge for this application?
 
 No, this repo and project will always be free to use.
+
+## Will there ever be commercial advertisements when using this application? 
+
+No, this repo and project will never include ads for paid software while using the product. 
 
 ## Is there a discord for this fork?
 
