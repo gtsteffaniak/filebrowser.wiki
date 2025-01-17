@@ -45,7 +45,7 @@ No, it will always be free to use.
 
 ## Will there ever be commercial advertisements when using this application? 
 
-No, it will never include ads for paid software while using the product. 
+No, it will never include ads for paid software. 
 
 ## Is there a discord for this fork?
 
