@@ -72,3 +72,14 @@ Not yet.
 ## Debug logging
 
 Debug logs are available by adding "debug" to the level config. These logs also print the exact line that caused the log events for all log types, not just debug.
+
+## Logger types
+
+There are two forms of loggers: `stdout` and `file`:
+
+1. A **file output logger** is defined by setting a file path using the `output` property.
+2. A **stdout logger** is configured when the `output` property is unset or set to `stdout`.
+
+You can have as many file output loggers as you want, but there can only be 1 stdout logger.
+
+If you try to configure more than one stdout logger (perhaps by not setting output), only the first stdout logger given will be used.
