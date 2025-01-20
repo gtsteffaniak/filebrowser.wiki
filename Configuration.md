@@ -26,8 +26,8 @@ services:
     volumes:
       - '/path/to/folder:/srv' # required (for now not configurable)
       # optional if you want db to persist - configure a path under "database" dir in config file.
-      - './database:/home/filebrowser/database'
-      - './config.yaml:/home/filebrowser/config.yaml'
+      - 'database:/home/filebrowser/database'
+      - 'config.yaml:/home/filebrowser/config.yaml'
     ports:
       - '80:80'
     image: gtstef/filebrowser
@@ -71,8 +71,9 @@ frontend:
   name: "Your custom name"
   disableDefaultLinks: true
   externalLinks:
-    - text: "Your custom link"
+    - text: "Your custom link text"
       url: "https://example.com"
+      title: "hover over me text"
 ```
 
 ## Example advanced source config:
@@ -120,6 +121,8 @@ server:
   database: "/database/database.db"
   root: "/srv"
   sources: # optional only needed for custom index configuration, can use root still for default index config.
+  externalUrl: ""
+  internalUrl: ""
 auth:
   adminUsername: admin
   adminPassword: admin
@@ -241,6 +244,7 @@ userDefaults:
 
 - `externalUrl`: String to define a domain and potentially additional subpath for shared links to use. Example "https://mydomain.com/", Default: `""`
 
+- `internalUrl`: String to define a domain and potentially additional subpath for internal integrations to use instead for faster communication. Example "https://192.168.1.100/", Default: `""`
 
 ### Auth configuration settings
 
