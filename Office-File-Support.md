@@ -1,0 +1,109 @@
+FileBrowser Quantum does have only office file support starting with `v0.4.0` -- but it is **not enabled by default**.
+
+## What Office files are supported?
+
+The following office files can be opened, edited, saved, etc from inside filebrowser quantum:
+
+### Word Processing Documents
+```
+.doc, .docm, .docx, .dot, .dotm, .dotx, .epub, .fb2, .fodt, .htm, .html, .mht, .mhtml,
+.odt, .ott, .rtf, .stw, .sxw, .txt, .wps, .wpt, .xml
+```
+
+### Spreadsheet Documents
+```
+.csv, .et, .ett, .fods, .ods, .ots, .sxc, .xls, .xlsb, .xlsm, .xlsx, .xlt, .xltm, .xltx
+```
+
+### Presentation Documents
+```
+.dps, .dpt, .fodp, .odp, .otp, .pot, .potm, .potx, .pps, .ppsm, .ppsx, .ppt, .pptm, .pptx, .sxi
+```
+
+### Other Office-Related Formats
+```
+.djvu, .docxf, .oform, .oxps, .pdf, .xps
+```
+
+## Additional features available
+
+- ✅ Open and edit office documents
+- (planned) Create new files from the UI.
+- (planned) Office document previews in gallery mode
+- (planned) Support for proxied onlyoffice endpoint (no need to have a client accessible endpoint)
+- (planned) Share individual or collections of office files for non-authenticated users.
+
+## How To enable these Office Features?
+
+In order to use these office features, you need 2 things:
+
+1. A running only office server that is accessible from both the server and client.
+2. Update the config.yaml to add the integration with the jwt secret.
+
+
+### Adding Open office integration for docker
+
+If you are already using docker-compose, the easiest way to run with office support is to add the following next to filebrowser on your docker-compose.yaml
+
+first, you'll need to generate an only office secret:
+
+```
+docker run -d -rm --name onlyoffice onlyoffice/documentserver
+```
+
+Wait for the service to come up after a few seconds, then run the following to get a secret
+
+```
+$ docker exec onlyoffice /var/www/onlyoffice/documentserver/npm/json -f /etc/onlyoffice/documentserver/local.json 'services.CoAuthoring.secret.session.string'
+TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue << This is your secret!
+```
+services:
+  filebrowser: # your existing service
+    volumes:
+      - '/path/to/your/files:/srv'
+      - './database:/home/filebrowser/database'
+      - './config.yaml:/home/filebrowser/config.yaml'
+    ports:
+      - '80:80'
+    image: gtstef/filebrowser
+    restart: unless-stopped
+  onlyoffice:
+    image: onlyoffice/documentserver
+    environment:
+      JWT_SECRET: TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue # value from the above steps
+    ports:
+      - '8080:80'
+```
+
+With the above configuration you would have a filebrowser server running at port 80 and an onlyoffice server running at port 8080.
+
+Now we need to update the configuration of file so filebrowser can talk to the only office server:
+
+In your config.yaml:
+
+```
+server:
+  port: 80
+  root: "path/to/files"                           # this is your file path, see configuration wiki
+integrations:
+  office:
+    enabled: true
+    url: "http://<your external IP or FQDN>:8080" # eg. 192.168.1.xxx or a public internet IP/domain
+    secret: TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue      # same secret from above
+```
+
+Ok - this is the tricky part, so be careful: the office container`url` needs to be externally accessible. `localhost` will not work. Also, if you plan to use office features from the internet or external location, the office URL needs to be accessible from the internet.
+
+Now when you do `docker compose up -d` to start both your services in the background, you should be able to open and edit office files in FileBrowser Quantum!
+
+### Adding Open office integration without docker
+
+You can use the docker steps above as a general guide, the process is almost the same. To have this working without docker, you just need to run only office community edition somewhere -- anywhere (could be on the internet), and get the `secret` and `url` and set it in the `config.yaml`.
+
+See only office docs for more help : https://github.com/ONLYOFFICE/DocumentServer
+
+## Troubleshooting
+
+If you get an empty preview screen opening a document in FileBrowser Quantum, that likely means the URL was inaccessible or incorrectly set. This might happen if the only office service just started up and is not ready or if you're trying to access filebrowser quantum from some location where you don't have access to the only office URL, you can always try going to the only office URL you gave in your browser, you should see a welcome page!
+
+
