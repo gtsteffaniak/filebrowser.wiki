@@ -40,7 +40,6 @@ In order to use these office features, you need 2 things:
 1. A running only office server that is accessible from both the server and client.
 2. Update the config.yaml to add the integration with the jwt secret.
 
-
 ### Adding Open office integration for docker
 
 If you are already using docker-compose, the easiest way to run with office support is to add the following next to filebrowser on your docker-compose.yaml
@@ -56,6 +55,10 @@ Wait for the service to come up after a few seconds, then run the following to g
 ```
 $ docker exec onlyoffice /var/www/onlyoffice/documentserver/npm/json -f /etc/onlyoffice/documentserver/local.json 'services.CoAuthoring.secret.session.string'
 TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue << This is your secret!
+```
+
+Example docker-compose.yaml:
+
 ```
 services:
   filebrowser: # your existing service
