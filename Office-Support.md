@@ -88,6 +88,7 @@ In your config.yaml:
 server:
   port: 80
   root: "path/to/files"                           # this is your file path, see configuration wiki
+  #internalUrl: "http://192.168.1.100/"          # (optional) Gives integrations local network address for faster communication.
 integrations:
   office:
     enabled: true
@@ -95,7 +96,7 @@ integrations:
     secret: TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue      # same secret from above
 ```
 
-Ok - this is the tricky part, so be careful: the office container`url` needs to be externally accessible. `localhost` will not work. Also, if you plan to use office features from the internet or external location, the office URL needs to be accessible from the internet.
+Ok - this is the tricky part, so be careful: the `integrations.office.url` needs to be externally accessible. `localhost` will not work. Also, if you plan to use office features from the internet or external location, the office URL needs to be accessible from the internet.
 
 Now when you do `docker compose up -d` to start both your services in the background, you should be able to open and edit office files in FileBrowser Quantum!
 
