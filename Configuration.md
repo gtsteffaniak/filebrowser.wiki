@@ -59,7 +59,7 @@ volumes:
 
 ```
 
-Not using docker (not recommended), download your binary from releases and run with your custom config file:
+Not using docker (not recommended), download your binary from [releases](https://github.com/gtsteffaniak/filebrowser/releases) and run with your custom config file:
 
 ```
 ./filebrowser -c <config.yaml or other /path/to/config.yaml>
