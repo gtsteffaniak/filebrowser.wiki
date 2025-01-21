@@ -44,6 +44,7 @@ In order to use these office features, you need 2 things:
 
 > [!WARNING]
 > Never expose an HTTP service like onlyoffice to the internet. Always secure with HTTPS if it is internet-facing.
+> See [onlyoffice docs](https://helpcenter.onlyoffice.com/installation/groups-https-docker.aspx) for instructions.
 
 If you are already using docker-compose, the easiest way to run with office support is to add the following next to filebrowser on your docker-compose.yaml
 
