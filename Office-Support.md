@@ -42,6 +42,9 @@ In order to use these office features, you need 2 things:
 
 ### Adding Open office integration for docker
 
+> [!WARNING]
+> Never expose an HTTP service like onlyoffice to the internet. Always secure with HTTPS if it is internet-facing.
+
 If you are already using docker-compose, the easiest way to run with office support is to add the following next to filebrowser on your docker-compose.yaml
 
 first, you'll need to generate an only office secret:
@@ -75,7 +78,7 @@ services:
     environment:
       JWT_SECRET: TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue # value from the above steps
     ports:
-      - '8080:80'
+      - '8080:80' # note this is HTTP, insecure, do not expose to internet
 ```
 
 With the above configuration you would have a filebrowser server running at port 80 and an onlyoffice server running at port 8080.
@@ -92,7 +95,7 @@ server:
 integrations:
   office:
     enabled: true
-    url: "http://<your external IP or FQDN>:8080" # eg. 192.168.1.xxx or a public internet IP/domain
+    url: "http://<your external IP or FQDN>:80" # eg. 192.168.1.xxx or a public internet IP/domain
     secret: TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue      # same secret from above
 ```
 
