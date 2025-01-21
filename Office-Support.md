@@ -101,7 +101,7 @@ integrations:
 
 Ok - this is the tricky part, so be careful: the `integrations.office.url` needs to be externally accessible. `localhost` will not work. Also, if you plan to use office features from the internet or external location, the office URL needs to be accessible from the internet.
 
-So, remember the big HTTP warning? You can have this work on your local network or when connected to VPN, but to have your onlyoffice URL available, you will need to change this to HTTPS using the guide provided by onlyoffice to do so. But I recommend testing this with HTTP endpoint over a local network to make sure it works how you want, then you can update everything to HTTPS with some work.
+So, remember the big HTTP warning? You can have this work on your local network or when connected to VPN, but to have your onlyoffice URL available from anywhere, you will need to change this to HTTPS using the guide provided by onlyoffice and expose it to the internet. But I recommend testing this with HTTP endpoint over a local network to make sure it works how you want, then you can update everything to HTTPS with some work.
 
 Now when you do `docker compose up -d` to start both your services in the background, you should be able to open and edit office files in FileBrowser Quantum!
 
