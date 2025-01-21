@@ -1,4 +1,4 @@
-FileBrowser Quantum does have only office file support starting with `v0.4.0` -- but it is **not enabled by default**.
+FileBrowser Quantum only has office file support starting with `v0.4.0` -- but it is **not enabled by default**.
 
 ## What Office files are supported?
 
@@ -94,7 +94,6 @@ server:
   #internalUrl: "http://192.168.1.100/"          # (optional) Gives integrations local network address for faster communication.
 integrations:
   office:
-    enabled: true
     url: "http://<your external IP or FQDN>:80" # eg. 192.168.1.xxx or a public internet IP/domain
     secret: TevrjpRNMmKC0JxAwY7iZ2VXLrvG1gue      # same secret from above
 ```
