@@ -1,7 +1,7 @@
 
 ## When will there be a stable release?
 
-Please see [roadmap](roadmap.md) for future plans -- yes a stable release will eventually come.
+Please see [roadmap](https://github.com/gtsteffaniak/filebrowser/wiki/Roadmap) for future plans -- yes a stable release will eventually come.
 
 ## Can you add FileBrowser Quantum features to the original file browser?
 
