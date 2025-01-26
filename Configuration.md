@@ -106,7 +106,6 @@ Here is an expanded config file which includes all possible configurations:
 server:
   CreateUserDir: false
   UserHomeBasePath: ""
-  indexing: true
   numImageProcessors: 4
   socket: ""
   tlsKey: ""
@@ -116,8 +115,6 @@ server:
   typeDetectionByHeader: true
   port: 80
   baseURL: "/"
-  address: ""
-  log: "stdout"
   database: "/database/database.db"
   root: "/srv"
   sources: # optional only needed for custom index configuration, can use root still for default index config.
@@ -130,7 +127,7 @@ auth:
     host: ""
     key: ""
     secret: ""
-  tokenExpirationTime: 2h
+  tokenExpirationHours: 2
   header: ""
   method: json
   signup: false
@@ -208,8 +205,6 @@ userDefaults:
 
 ### Server configuration settings
 
-- `indexingInterval`: This optional paramter disables smart indexing and specifies a time in minutes the system waits before checking for filesystem changes. See [indexing readme](indexing.md) for more information.
-
 - `indexing`: This enables or disables indexing. (Note: search will not work without indexing) Default: `true`
 
 - `numImageProcessors`: This is the number of image processors available. Default: `4`
@@ -229,8 +224,6 @@ userDefaults:
 - `port`: This is the port number on which the server is running. Default: `80`
 
 - `baseURL`: This is the base URL for the server. Default: `""`
-
-- `address`: This is the server address configuration. Default: `0.0.0.0`
 
 - `log`: This specifies the log destination. Default: `stdout`
 
@@ -270,6 +263,8 @@ userDefaults:
 - `AdminUsername`: This is the username of the admin user. Default: `admin`
 
 - `AdminPassword`: This is the password of the admin user. Default: `admin`
+
+- `TokenExpirationHours`: this is the time in hours that the web token expires and needs renewing. Does not apply to API tokens. Default: `2`
 
 ### Frontend configuration settings
 
@@ -325,6 +320,6 @@ userDefaults:
 
   - `api`: Ability to create and manage API keys.
 
-- `hideDotfiles`: This boolean value determines whether dotfiles are hidden. (`true` or `false`)
+- `hideDotfiles`: This boolean value determines whether dotfiles are hidden on the UI. (`true` or `false`)
 
 - `dateFormat`: This boolean value determines whether date formatting is enabled. (`true` or `false`)
