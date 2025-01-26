@@ -157,7 +157,7 @@ userDefaults:
     share: true
     download: true
     api: true
-  hideDotfiles: false
+  showHidden: false
   dateFormat: false
 ```
 
@@ -186,7 +186,7 @@ userDefaults:
   locale: "en"
   scope: "."
   lockPassword: false
-  hideDotfiles: true
+  showHidden: true
   permissions:
     create: true
     rename: true
@@ -203,9 +203,7 @@ userDefaults:
 
 ## About each configuration
 
-### Server configuration settings
-
-- `indexing`: This enables or disables indexing. (Note: search will not work without indexing) Default: `true`
+### Server configuration 
 
 - `numImageProcessors`: This is the number of image processors available. Default: `4`
 
@@ -219,13 +217,9 @@ userDefaults:
 
 - `resizePreview`: This boolean value determines whether preview resizing is enabled. Default: `false`
 
-- `typeDetectionByHeader`: This boolean value determines whether type detection is based on headers.
-
 - `port`: This is the port number on which the server is running. Default: `80`
 
 - `baseURL`: This is the base URL for the server. Default: `""`
-
-- `log`: This specifies the log destination. Default: `stdout`
 
 - `database`: This is the database file path + filename that will be created if it does not already exist. If it exists, it will use the existing file. Default `database.db`
 
@@ -320,6 +314,6 @@ userDefaults:
 
   - `api`: Ability to create and manage API keys.
 
-- `hideDotfiles`: This boolean value determines whether dotfiles are hidden on the UI. (`true` or `false`)
+- `showHidden`: true/false value. Defaults to false and can be updated in the user settings. Windows hidden file properties are only supported when running the windows executable, because it relies on windows system calls.
 
 - `dateFormat`: This boolean value determines whether date formatting is enabled. (`true` or `false`)
