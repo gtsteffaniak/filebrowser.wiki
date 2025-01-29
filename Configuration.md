@@ -129,7 +129,7 @@ auth:
     secret: ""
   tokenExpirationHours: 2
   header: ""
-  method: json
+  method: password
   signup: false
 frontend:
   name: ""
