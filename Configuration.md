@@ -257,6 +257,9 @@ userDefaults:
 
 - `internalUrl`: String to define a domain and potentially additional subpath for internal integrations to use instead for faster communication. Example "https://192.168.1.100/", Default: `""`
 
+- `cacheDir`: If path is defined here, that directory will be used to store file cache.
+
+
 ### Auth configuration settings
 
 - `recaptcha`:
