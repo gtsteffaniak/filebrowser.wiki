@@ -138,8 +138,9 @@ server:
   port: 80
   baseURL: "/"
   database: "/database/database.db"
-  root: "/srv"
-  sources: # optional only needed for custom index configuration, can use root still for default index config.
+  sources:
+    - name: "default"
+      path: "./srv"
   externalUrl: ""
   internalUrl: ""
 auth:
@@ -199,8 +200,9 @@ server:
   baseURL: ""
   database: database.db
   log: stdout
-  root: /srv
   sources:
+    - name: "default"
+      path: "."       # current folder
 auth:
   adminUsername: admin
   adminPassword: admin
@@ -247,8 +249,6 @@ userDefaults:
 
 - `database`: This is the database file path + filename that will be created if it does not already exist. If it exists, it will use the existing file. Default `database.db`
 
-- `root`: This is the root directory path. Default: `/srv`
-
 - `CreateUserDir`: Boolean to create user directory on user creation. Default: `false`
 
 - `UserHomeBasePath`: String to define user home directory base path. Default: `""`
@@ -258,6 +258,8 @@ userDefaults:
 - `internalUrl`: String to define a domain and potentially additional subpath for internal integrations to use instead for faster communication. Example "https://192.168.1.100/", Default: `""`
 
 - `cacheDir`: If path is defined here, that directory will be used to store file cache.
+
+- `sources`: list of sources to use, if nothing is provided it defaults to the current running directory. See example [configuration](#example-advanced-source-config) above.
 
 
 ### Auth configuration settings
