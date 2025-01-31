@@ -76,6 +76,22 @@ frontend:
       title: "hover over me text"
 ```
 
+## Example Auth config:
+
+> Note: this applies to versions starting with `v0.5.0`
+
+```
+auth:
+  signup: false
+  methods:
+    noauth: false
+    password: true
+    proxy:
+      enabled: true
+      header: "proxy-user". # header which should container username
+      createUser: true      # automatically creates user with default user properties
+```
+
 ## Example advanced source config:
 ```
 server:
@@ -128,8 +144,13 @@ auth:
     key: ""
     secret: ""
   tokenExpirationHours: 2
-  header: ""
-  method: password
+  methods:
+    noauth: false
+    password: true
+    proxy:
+      enabled: false
+      header: "my-proxy-user-header"
+      createUser: true
   signup: false
 frontend:
   name: ""
@@ -177,9 +198,6 @@ server:
 auth:
   adminUsername: admin
   adminPassword: admin
-  method: password
-  recaptcha:
-    host: ""
 userDefaults:
   settingsAllowed: true
   darkMode: false
@@ -245,11 +263,9 @@ userDefaults:
 
 - `header`: This is the authentication header.
 
-- `method`: This is the authentication method used (e.g., "json"). Possible values:
+- `method`: This is the authentication method used Possible values:
   - `password` - username and password
-  - `hook` - hook authentication
   - `proxy` - proxy authentication
-  - `oath` - oath authentication
   - `noauth` - no authentication/login required.
 
 - `Signup`: This boolean value indicates whether user signup is enabled on the login page. NOTE: Be mindful of `userDefaults` settings if enabled. Default: `false`
