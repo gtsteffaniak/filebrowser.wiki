@@ -80,6 +80,8 @@ frontend:
 
 > Note: this applies to versions starting with `v0.5.0`
 
+`auth.method` is no longer used. instead, you can configure multiple auth methods via `auth.methods`:
+
 ```
 auth:
   signup: false
@@ -91,6 +93,10 @@ auth:
       header: "proxy-user". # header which should container username
       createUser: true      # automatically creates user with default user properties
 ```
+
+By default, the only configured Auth method will be `password` if not configured.
+
+More Auth methods are planned for future releases, so this change allows for the flexibility to add multiple login methods.
 
 ## Example advanced source config:
 ```
