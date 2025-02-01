@@ -3,3 +3,29 @@ There are very few commands available. There are 3 actions done via the command 
 1. Running the program, as shown in the install step. The only argument used is the config file if you choose to override the default "config.yaml"
 2. Checking the version info via `./filebrowser version`
 3. Updating the DB, which currently only supports adding users via `./filebrowser set -u username,password [-a] [-s "example/scope"]`
+
+## Perform Password Reset
+
+Here is an example password reset command:
+
+```
+./filebrowser set -u admin,newpassword
+```
+
+## Create new user
+
+here is an example user creation:
+
+```
+./filebrowser set -u joe,password -c custom-config.yaml
+```
+
+Note: Be sure to include your config path if it is not the default -- so user defaults get applied
+
+## Promote a user to admin
+
+You can also "promote" a user to admin via command line, (which also means a password reset at this time):
+
+```
+./filebrowser set -u joe,newpassword -a
+```
