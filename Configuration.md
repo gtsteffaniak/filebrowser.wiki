@@ -78,7 +78,7 @@ frontend:
 
 ## Example Auth config:
 
-> Note: this applies to versions starting with `v0.5.0`
+> Note: this applies to versions starting with `v0.5.1`
 
 `auth.method` is no longer used. instead, you can configure multiple auth methods via `auth.methods`:
 
