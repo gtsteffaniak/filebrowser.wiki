@@ -87,7 +87,9 @@ auth:
   signup: false
   methods:
     noauth: false
-    password: true
+    password:
+      enabled: true
+      minLength: 7  # set min password length requirement -- defaults to 5 if unset
     proxy:
       enabled: true
       header: "proxy-user". # header which should container username
