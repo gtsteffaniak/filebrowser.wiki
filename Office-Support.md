@@ -52,7 +52,7 @@ If you are already using docker-compose, the easiest way to run with office supp
 first, you'll need to generate an only office secret:
 
 ```
-docker run -d -rm --name onlyoffice onlyoffice/documentserver
+docker run -d --rm --name onlyoffice onlyoffice/documentserver
 ```
 
 Wait for the service to come up after a few seconds, then run the following to get a secret
