@@ -14,7 +14,7 @@ or optionally, as non-root filebrowser user:
 docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
 ```
 
-1. I recommend using docker-compose if you want to run with a persistent database:
+2. I recommend using docker-compose if you want to run with a persistent database:
 
 example `docker-compose.yaml`:
 
