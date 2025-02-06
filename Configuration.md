@@ -1,8 +1,8 @@
 ## Installation
 
-Using docker:
+To try out using docker run:
 
-1. docker run (no persistent db):
+1. This will run with default config and no persistent db  -- just to try it out.  you can login with `admin/admin`:
 
 ```
 docker run -it -v /path/to/folder:/srv -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -p 80:80 gtstef/filebrowser
@@ -14,10 +14,11 @@ or optionally, as non-root filebrowser user:
 docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
 ```
 
-1. docker compose:
+1. I recommend using docker-compose if you want to run with a persistent database:
+
+example `docker-compose.yaml`:
 
   - with local storage
-
 ```
 services:
   filebrowser:
