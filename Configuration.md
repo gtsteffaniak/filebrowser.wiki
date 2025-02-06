@@ -191,10 +191,6 @@ userDefaults:
 
 ## About each configuration
 
-# Configuration Settings Documentation
-
-## About each configuration
-
 ### Server configuration 
 
 - `numImageProcessors`: This is the number of image processors available. Default: `4`
