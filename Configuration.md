@@ -1,7 +1,5 @@
 ## Installation
 
-## Install
-
 Using docker:
 
 1. docker run (no persistent db):
