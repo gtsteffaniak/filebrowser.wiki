@@ -9,7 +9,9 @@ This repo has a specific release flow that goes something like this:
 1. A `beta/vX.X.X` branch will automatically create beta releases with binaries on the release page. Any bug fixes or functional changes needed for a beta release should go through another `dev/vX.X.X` branch and promotion process. Non-functional changes such as readme/config/workflow changes can be done via a pull request to `beta/vX.X.X` from a feature branch such as `update-workflow`
 1. The same process and rules should occur for `stable/vX.X.X` branches once stable has been reached -- requiring bugfixes to propagate from `dev/vX.X.X` to reach stable.
 
-Note: One big difference in the release process for `stable/vX.X.X` and `beta/vX.X.X` branches will be **the release cadence**. The releases for `stable/vX.X.X` branches **should be separated by weeks and may skip minor versions**. For example, a `beta/v1.1.1` release may be superseded by a `beta/v1.1.2` release -- and consequently, a `stable/v1.1.1` may never get promoted because a newer more "stable` `stable/v1.1.2` exists. Furthermore, initial minor versions (eg `stable/vX.X.0`) are **unlikely** to make it to stable because there will likely be additional minor version updates that occur within the "weeks" wait period between stable releases.
+
+> [!NOTE]
+> One big difference in the release process for `stable/vX.X.X` and `beta/vX.X.X` branches will be **the release cadence**. The releases for `stable/vX.X.X` branches **should be separated by weeks and may skip minor versions**. For example, a `beta/v1.1.1` release may be superseded by a `beta/v1.1.2` release -- and consequently, a `stable/v1.1.1` may never get promoted because a newer more "stable` `stable/v1.1.2` exists. Furthermore, initial minor versions (eg `stable/vX.X.0`) are **unlikely** to make it to stable because there will likely be additional minor version updates that occur within the "weeks" wait period between stable releases.
 
 ## Github Workflow For Releases
 
@@ -35,7 +37,8 @@ A PR is required to have:
 
 Unit tests should be updated to pass before merging. So, the best way to handle this is to create a fork and test your changes there, then open a pull request against this repo. You can also create a draft pull request if it is not fully ready.
 
-> Note: You can run local linting and unit tests locally via `make` commands. You may need to first run `make setup` to install dev tools, then `make check-all` to run unit tests and linting. 
+> [!NOTE]
+> You can run local linting and unit tests locally via `make` commands. You may need to first run `make setup` to install dev tools, then `make check-all` to run unit tests and linting. 
 
 You can run `make run` to compile and run locally. This will use the `backend/test_config.yaml` (which is created during `make setup`), which you can tweak and update at any time for testing, changes will not get committed to git.
 
