@@ -189,40 +189,6 @@ userDefaults:
   dateFormat: false
 ```
 
-Here are the defaults if nothing is set:
-
-```
-server:
-  enableThumbnails: true
-  enableExec: false
-  port: 80
-  numImageProcessors: 4
-  baseURL: ""
-  database: database.db
-  log: stdout
-  sources:
-    - name: "default"
-      path: "."       # current folder
-auth:
-  adminUsername: admin
-  adminPassword: admin
-userDefaults:
-  settingsAllowed: true
-  darkMode: false
-  locale: "en"
-  scope: "."
-  lockPassword: false
-  showHidden: true
-  permissions:
-    create: true
-    rename: true
-    modify: true
-    delete: true
-    share: true
-    download: true
-    api: false
-```
-
 ## About each configuration
 
 # Configuration Settings Documentation
