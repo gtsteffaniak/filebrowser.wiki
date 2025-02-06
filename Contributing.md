@@ -11,7 +11,7 @@ This repo has a specific release flow that goes something like this:
 
 
 > [!NOTE]
-> One big difference in the release process for `stable/vX.X.X` and `beta/vX.X.X` branches will be **the release cadence**. The releases for `stable/vX.X.X` branches **should be separated by weeks and may skip minor versions**. For example, a `beta/v1.1.1` release may be superseded by a `beta/v1.1.2` release -- and consequently, a `stable/v1.1.1` may never get promoted because a newer more "stable` `stable/v1.1.2` exists. Furthermore, initial minor versions (eg `stable/vX.X.0`) are **unlikely** to make it to stable because there will likely be additional minor version updates that occur within the "weeks" wait period between stable releases.
+> One big difference in the release process for `stable/vX.X.X` and `beta/vX.X.X` branches will be **the release cadence**. The releases for `stable/vX.X.X` branches **should be separated by weeks and may skip minor versions**. For example, a `beta/v1.1.1` release may be superseded by a `beta/v1.1.2` release -- and consequently, a `stable/v1.1.1` may never get promoted because a newer more "stable" version `stable/v1.1.2` exists. Furthermore, initial minor versions (eg `stable/vX.X.0`) are **unlikely** to make it to stable because there will likely be additional minor version updates that occur within the "weeks" wait period between stable releases.
 
 ## Github Workflow For Releases
 
