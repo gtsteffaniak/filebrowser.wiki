@@ -4,7 +4,7 @@ It is possible to use the same database as used by filebrowser/filebrowser,
 but you will need to follow the following process:
 
 1. Create a configuration file as mentioned above.
-2. Copy your database file from the original filebrowser to the path of
+2. Copy (save backup!!) your database file from the original filebrowser to the path of
    the new one.
 3. Update the configuration file to use the database (under server in
    filebrowser.yml)
