@@ -6,22 +6,20 @@ but you will need to follow the following process:
 1. Create a configuration file as mentioned above.
 2. Copy (save backup!!) your database file from the original filebrowser to the path of
    the new one.
-3. Update the configuration file to use the database (under server in
-   filebrowser.yml)
+3. Update the configuration file `server.database` to point to the database file.
 4. If you are using docker, update the docker-compose file or docker run
    command to use the config file as described in the install section
    above.
-5. If you are not using docker, just make sure you run filebrowser -c
-   filebrowser.yml and have a valid filebrowser config.
+5. If you are not using docker, just make sure you run `filebrowser -c
+   config.yaml` and have a valid filebrowser config.
 
 ## Things that won't work on successful migration
 
-* share links need to be re-created
-* runners (not supported yet)
-* rules (not supported yet)
-* branding needs to be re-created
-* theme needs to be re-created
-
+* share links (need to be re-created)
+* branding (needs to be re-created)
+* theme (needs to be re-created)
+* Rules
+* Runners
 
 The filebrowser Quantum application should run with the same users
 you have from the original. But keep in mind the differences that may not work 
