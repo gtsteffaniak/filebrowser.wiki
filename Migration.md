@@ -23,8 +23,6 @@ but you will need to follow the following process:
 * theme needs to be re-created
 
 
-The filebrowser Quantum application should run with the same user and rules that
+The filebrowser Quantum application should run with the same users
 you have from the original. But keep in mind the differences that may not work 
 the same way, but all user configuration should be available.
-
-The windows binary is particularly untested, I would advise using docker if testing on windows.
