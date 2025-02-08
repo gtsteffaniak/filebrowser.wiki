@@ -3,7 +3,7 @@
 It is possible to use the same database as used by filebrowser/filebrowser, 
 but you will need to follow the following process:
 
-1. Create a configuration file as mentioned above.
+1. Create a configuration file according to configuration wiki.
 2. Copy (save backup!!) your database file from the original filebrowser to the path of
    the new one.
 3. Update the configuration file `server.database` to point to the database file.
@@ -24,3 +24,7 @@ but you will need to follow the following process:
 The filebrowser Quantum application should run with the same users
 you have from the original. But keep in mind the differences that may not work 
 the same way, but all user configuration should be available.
+
+## Migrating back to original 
+
+You cannot migrate back. Make sure you have a backup.
