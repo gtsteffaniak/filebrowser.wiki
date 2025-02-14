@@ -116,4 +116,7 @@ See only office docs for more help : https://github.com/ONLYOFFICE/DocumentServe
 
 If you get an empty preview screen opening a document in FileBrowser Quantum, that likely means the URL was inaccessible or incorrectly set. This might happen if the only office service just started up and is not ready or if you're trying to access filebrowser quantum from some location where you don't have access to the only office URL, you can always try going to the only office URL you gave in your browser, you should see a welcome page!
 
+If you set `internalUrl`, make sure it is both reachable and includes the base url prefix if you have that set as well.
+
+By checking the onlyoffice server logs, you should see errors related to this if it is the issue.
 
