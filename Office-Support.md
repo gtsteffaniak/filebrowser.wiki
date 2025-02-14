@@ -1,4 +1,4 @@
-FileBrowser Quantum only has office file support starting with `v0.4.0` -- but it is **not enabled by default**.
+FileBrowser Quantum only has office file support, but it is **not enabled by default**.
 
 ## What Office files are supported?
 
