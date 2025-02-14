@@ -28,8 +28,8 @@ The following office files can be opened, edited, saved, etc from inside filebro
 ## Additional features available
 
 - ✅ Open and edit office documents
-- (planned) Enable/Disable which files open in onlyoffice in user settings
-- (planned) Create new files from the UI.
+- ✅ Enable/Disable which files open in onlyoffice in user settings
+- ✅ Create new files from the UI.
 - (planned) Office document previews in gallery mode
 - (planned) Support for proxied onlyoffice endpoint (no need to have a client accessible endpoint)
 - (planned) Share individual or collections of office files for non-authenticated users.
@@ -39,7 +39,7 @@ The following office files can be opened, edited, saved, etc from inside filebro
 In order to use these office features, you need 2 things:
 
 1. A running only office server that is accessible from both the server and client.
-2. Update the config.yaml to add the integration with the jwt secret.
+2. Update the config.yaml to add the integration with the url and jwt secret.
 
 ### Adding Open office integration for docker
 
