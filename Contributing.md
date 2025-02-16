@@ -18,20 +18,20 @@ This repo has a specific release flow that goes something like this:
 Release automation happens via github actions. These actions happen in these forms:
 
 1. Automated tests
-   - Every branch gets "regular tests" which are unit tests that ensure code compiles and passes basic tests
-   - Every branch gets "regular tests" in the form of linting -- meaning automatic code checks to ensure standards are being met.
-   - Pull Requests get an additional "playwright test" which is more of an integration test that compiles and runs the build in a docker container and tests functionality in the UI automatically -- such as creating users, viewing files, moving files, etc.
+   - Every branch has unit tests that ensure code compiles and passes basic tests
+   - Every branch has linting -- meaning automatic code checks to ensure standards are being met.
+   - Pull Requests and releases must pass "playwright test". These are integration tests that test functionality in the UI automatically -- such as creating users, viewing files, moving files, etc.
 1. Automated releases
    - `stable/vX.X.X` and `beta/vX.X.X` branches automatically generate releases, which are found on Git Hub, these releases automatically get binary files added based on goreleaser configuration.
    - `main` branch does a simple `latest` docker image update -- which will build and tag the `latest` docker image using whatever is the latest beta tag (for right now, there are no stable tags).
 
 ## Contributing as an unofficial contributor
 
-If you would like to contribute, please open a pull request against `main` branch and an official contributor may comment and change the base to a current `dev/vX.X.X` branch in progress to add the feature.
+If you would like to contribute, please open a pull request against `main` branch, and an official contributor may comment and change the base to a current `dev/vX.X.X` branch in progress to add the feature.
 
 A PR is required to have:
 
-1. A clear description about why it was opened
+1. A clear description of why it was opened
 2. A short title that best describes the issue.
 3. Test evidence for anything that is not self-evident or covered by unit tests.
 
@@ -40,14 +40,20 @@ Unit tests should be updated to pass before merging. So, the best way to handle 
 > [!NOTE]
 > You can run local linting and unit tests locally via `make` commands. You may need to first run `make setup` to install dev tools, then `make check-all` to run unit tests and linting. 
 
-You can run `make run` to compile and run locally. This will use the `backend/test_config.yaml` (which is created during `make setup`), which you can tweak and update at any time for testing, changes will not get committed to git.
+You can run `make run` to compile and run locally. This will use the `backend/test_config.yaml` (which is created during `make setup`), which you can tweak and update at any time for testing, changes will not get committed to git.\
+
+Important local building tips:
+
+* `make check-all` simulates the regular tests in github, doing unit tests and lining.
+* `make test-playwright` simulates the integration tests needed for PR's.
+* if building on windows, you will need to run build processes manually -- for example, compiling frontend via `npm run build`, then running the backend manually via `cd backend/ && go run . -c test_config.yaml`
 
 ## Contributing as an official contributor
 
-Official contributors do not need to fork the branch because they have access to the repo. So, an official contributor would follow all release strategy as well as answering github questions and handling incoming pull requests from forks.
+Official contributors do not need to fork the branch because they have access to the repo. So, an official contributor would follow all release strategy as well as answering GitHub questions and handling incoming pull requests from forks.
 
 ## Contributing without code changes
 
-You may want to contribute, but don't have the means or time to submit code pull requests. Thats ok, you can still contribute by engaging on github via github issues, discussions, and (eventually) discord.
+You may want to contribute, but don't have the means or time to submit code pull requests. That's ok, you can still contribute by engaging on GitHub via GitHub issues and discussions.
 
-Please don't hesitate to open an issue for any ideas you have, but don't want to open a pull request directly for whatever reason.
+Please don't hesitate to open an issue for any ideas you have, but don't want to open a pull request directly.
