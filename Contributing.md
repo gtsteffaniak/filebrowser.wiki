@@ -16,7 +16,7 @@ This repo has a specific release flow that goes something like this:
 
 ## Github Workflow For Releases
 
-Release automation happens via github actions. These actions happen in these forms:
+Release automation happens via GitHub actions. These actions happen in these forms:
 
 1. Automated tests
    - Every branch has unit tests that ensure code compiles and passes basic tests
@@ -32,9 +32,10 @@ If you would like to contribute, please open a pull request against `main` branc
 
 A PR is required to have:
 
-1. A clear description of why it was opened
-2. A short title that best describes the issue.
-3. Test evidence for anything that is not self-evident or covered by unit tests.
+- [ ] A clear description of why it was opened
+- [ ] A short title that best describes the change.
+- [ ] Passes unit and integration tests. (Can be run checked locally prior to opening a pull requests)
+- [ ] Any additional details for functionality not covered by tests.
 
 Unit tests should be updated to pass before merging. So, the best way to handle this is to create a fork and test your changes there, then open a pull request against this repo. You can also create a draft pull request if it is not fully ready.
 
@@ -45,13 +46,13 @@ You can run `make run` to compile and run locally. This will use the `backend/te
 
 Important local building tips:
 
-* `make check-all` simulates the regular tests in github, doing unit tests and lining.
-* `make test-playwright` simulates the integration tests needed for PR's.
-* if building on windows, you will need to run build processes manually -- for example, compiling frontend via `npm run build`, then running the backend manually via `cd backend/ && go run . -c test_config.yaml`
+* `make check-all` simulates the regular tests in Git Hub, doing unit tests and lining.
+* `make test-playwright` simulates the integration tests needed for PRs.
+* if building on Windows, you will need to do the build processes manually -- for example, compiling the frontend via `npm run build`, then running the backend manually via `cd backend/ && go run . -c test_config.yaml`
 
 ## Contributing as an official contributor
 
-Official contributors do not need to fork the branch because they have access to the repo. So, an official contributor would follow all release strategy as well as answering GitHub questions and handling incoming pull requests from forks.
+Official contributors do not need to fork the branch because they have access to the repo. So, an official contributor would follow all release strategies, answer GitHub questions, and handle incoming pull requests from forks.
 
 ## Contributing without code changes
 
