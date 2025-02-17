@@ -32,9 +32,9 @@ If you would like to contribute, please open a pull request against `main` branc
 
 A PR is required to have:
 
-- [ ] A clear description of why it was opened
+- [ ] A clear description of why it was opened.
 - [ ] A short title that best describes the change.
-- [ ] Passes unit and integration tests. (Can be run checked locally prior to opening a pull requests)
+- [ ] Must pass unit and integration tests, which can be run checked locally prior to opening a PR.
 - [ ] Any additional details for functionality not covered by tests.
 
 Unit tests should be updated to pass before merging. So, the best way to handle this is to create a fork and test your changes there, then open a pull request against this repo. You can also create a draft pull request if it is not fully ready.
