@@ -91,7 +91,7 @@ auth:
       minLength: 7  # set min password length requirement -- defaults to 5 if unset
     proxy:
       enabled: true
-      header: "proxy-user". # header which should container username
+      header: "proxy-user"  # header which should container username
       createUser: true      # automatically creates user with default user properties
 ```
 
