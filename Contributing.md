@@ -5,11 +5,11 @@ This repo has a specific release flow that goes something like this:
 
 ![release-workflow-diagram](https://github.com/user-attachments/assets/682a9f00-784f-4131-af0b-10b5677716d6)
 
-1. A `dev/vX.X.X` branch is created from main. These branches do not produce releases and may sometimes be broken and non-functioning.
+1. A `dev/vX.X.X` [branch is created from main](https://github.com/gtsteffaniak/filebrowser/actions/workflows/create-dev-branch.yaml). These branches do not produce releases and may sometimes be broken and non-functioning.
 1. Changes on the `dev/vX.X.X` branch should be done through pull requests on a feature branch named such as `my-new-feature`
-1. Once a `dev/vX.X.X` branch is ready, deployable, tested, and reasonably stable - it can be promoted to a `beta/vX.X.X` branch (with the same version number).
+1. Once a `dev/vX.X.X` branch is ready, deployable, tested, and reasonably stable - [it can be promoted](https://github.com/gtsteffaniak/filebrowser/actions/workflows/promote-dev-to-beta.yaml) to a `beta/vX.X.X` branch (with the same version number).
 1. A `beta/vX.X.X` branch will automatically create beta releases with binaries on the release page. Any bug fixes or functional changes needed for a beta release should go through another `dev/vX.X.X` branch and promotion process. Non-functional changes such as readme/config/workflow changes can be done via a pull request to `beta/vX.X.X` from a feature branch such as `update-workflow`
-1. The same process and rules should occur for `stable/vX.X.X` branches once stable has been reached -- requiring bugfixes to propagate from `dev/vX.X.X` to reach stable.
+1. The same process and rules should occur for `stable/vX.X.X` branches once stable has been reached -- requiring bugfixes to propagate from `dev/vX.X.X` to reach stable via [promote to stable workflow.](https://github.com/gtsteffaniak/filebrowser/actions/workflows/promote-beta-to-stable.yaml)
 
 > [!NOTE]
 > One big difference in the release process for `stable/vX.X.X` and `beta/vX.X.X` branches will be **the release cadence**. The releases for `stable/vX.X.X` branches **should be separated by weeks and may skip minor versions**. For example, a `beta/v1.1.1` release may be superseded by a `beta/v1.1.2` release -- and consequently, a `stable/v1.1.1` may never get promoted because a newer more "stable" version `stable/v1.1.2` exists. Furthermore, initial minor versions (eg `stable/vX.X.0`) are **unlikely** to make it to stable because there will likely be additional minor version updates that occur within the "weeks" wait period between stable releases.
