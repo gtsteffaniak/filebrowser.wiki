@@ -23,7 +23,7 @@ example `docker-compose.yaml`:
 services:
   filebrowser:
     volumes:
-      - '/path/to/folder:/srv' # required (for now not configurable)
+      - '/path/to/folder:/folder'
       # optional if you want db to persist - configure a path under "database" dir in config file.
       - 'database:/home/filebrowser/database'
       - 'config.yaml:/home/filebrowser/config.yaml'
@@ -41,7 +41,7 @@ services:
 services:
   filebrowser:
     volumes:
-      - 'storage:/srv' # required (for now not configurable)
+      - 'share:/share'
       # optional if you want db to persist - configure a path under "database" dir in config file.
       - './database:/home/filebrowser/database'
       - './config.yaml:/home/filebrowser/config.yaml'
@@ -50,7 +50,7 @@ services:
     image: gtstef/filebrowser
     restart: always
 volumes:
-  storage:
+  share:
     driver_opts:
       type: cifs
       o: "username=admin,password=password,rw" # enter valid info here
@@ -99,16 +99,49 @@ By default, the only configured Auth method will be `password` if not configured
 
 More Auth methods are planned for future releases, so this change allows for the flexibility to add multiple login methods.
 
-## Example advanced source config:
+## Source config:
+
+Two source config:
+
 ```
 server:
   port: 80
   sources:
-    - name: "default"
-      path: "/mnt/folder"
+    - path: "/path/to/source1" # defaults with name "source1"
+    - path: "/path/to/source2" # defaults with name "source2"
+```
+
+### default source configuration.
+
+There are 2 `defaults` to consider when configuring a source:
+
+1. What users get it automatically? This is configured via `defaultEnabled` config. There is **always** 1 source minimum configured for a user. You can specify exactly which one if you specify this, otherwise, the first source in the list will be considered `defaultEnabled: true`.
+2. What is the default user scope for a source? This is configured via `DefaultUserScope` config. This is the default scope a user gets when a new user is created and the scopes aren't specified. However, when creating a user via the UI, you must define scopes, which mostly apply to API and CLI user creation.
+
+Here is an example config for defaults, where source2 is the only default a user gets with a scope in a subfolder.
+
+```
+server:
+  sources:
+    - path: "/path/to/source1"
+    - path: "/path/to/source2"
       config:
-        ignoreHidden: true
-        ignoreZeroSizeFolders: true
+        defaultUserScope: "subfolder"
+        defaultEnabled: true
+```
+
+## Example advanced source config:
+
+
+with advanced config:
+
+```
+server:
+  port: 80
+  sources:
+    - name: "mysource" # optional, otherwise the source gets named the folder name
+      path: "/mnt/folder"
+      config: # config is totally optional, defaults applied if not configured
         exclude:
           files:
             - "/myfile.txt" # for example, corresponds to "/mnt/folder/myfile.txt"
@@ -123,7 +156,7 @@ server:
 
 ## All possible configurations
 
-Here is an expanded config file which includes all possible configurations:
+Here is an expanded config file, which includes all possible configurations:
 
 ```
 server:
@@ -154,7 +187,9 @@ auth:
   tokenExpirationHours: 2
   methods:
     noauth: false
-    password: true
+    password:
+      enabled: true
+      minLength: 10
     proxy:
       enabled: false
       header: "my-proxy-user-header"
@@ -212,11 +247,6 @@ userDefaults:
   - `host`: This is the host for reCAPTCHA.
   - `key`: This is the reCAPTCHA key.
   - `secret`: This is the reCAPTCHA secret.
-- `header`: This is the authentication header.
-- `method`: This is the authentication method used Possible values:
-  - `password` - username and password
-  - `proxy` - proxy authentication
-  - `noauth` - no authentication/login required.
 - `Signup`: This boolean value indicates whether user signup is enabled on the login page. NOTE: Be mindful of `userDefaults` settings if enabled. Default: `false`
 - `AdminUsername`: This is the username of the admin user. Default: `admin`
 - `AdminPassword`: This is the password of the admin user. Default: `admin`
@@ -235,7 +265,6 @@ userDefaults:
 
 - `darkMode`: Determines whether dark mode is enabled for the user (`true` or `false`)
 - `settingsAllowed`: Determines whether settings page is enabled for the user (`true` or `false`)
-- `scope`: This is a scope of the permissions, "." or "./" means all directories, "./downloads" would mean only the downloads folder.
 - `locale`: String locale configuration. Default: `en`
 - `viewMode`: This is the view mode configuration. Possible values: `normal`, `compact`, `list`, and `gallery`. default: `normal`
 - `singleClick`: This boolean value determines whether single-click is enabled. (`true` or `false`)
@@ -249,3 +278,7 @@ userDefaults:
   - `api`: Ability to create and manage API keys.
 - `showHidden`: true/false value. Defaults to false and can be updated in the user settings. Windows hidden file properties are only supported when running the windows executable, because it relies on windows system calls.
 - `dateFormat`: This boolean value determines whether date formatting is enabled. (`true` or `false`)
+
+#### Default Scopes configuration
+
+User default scopes are actually configured on the source, see advan
