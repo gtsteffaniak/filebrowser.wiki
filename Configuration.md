@@ -63,6 +63,7 @@ Alternatively, you could download your binary from [releases](https://github.com
 ```
 ./filebrowser -c <config.yaml or other /path/to/config.yaml>
 ```
+> Note: you can also specify config file via `FILEBROWSER_CONFIG` environment variable
 
 ## Example frontend config:
 ```
