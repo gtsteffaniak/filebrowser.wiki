@@ -19,12 +19,6 @@
     - download count
     - last login
 
-
-## Available for Stable release (v1.0.0) - Planned 2025:
-  - Support for multiple filesystem sources https://github.com/filebrowser/filebrowser/issues/2514
-  - Onboarding process to add sources and configure them on the first run.
-  - tags support
-
 ## Unplanned feature possibilities:
   - Add tools to the sidebar
     - duplicate file detector.
