@@ -25,8 +25,8 @@ The `scan interval` is the break time between scans and does not include the tim
         var scanSchedule = []time.Duration{
             5 * time.Minute, // 5 minute quick scan & 25 minutes for a full scan
             10 * time.Minute,
-            20 * time.Minute, // [3] element is 20 minutes, reset anchor for full scan
-            40 * time.Minute,
+            20 * time.Minute,
+            40 * time.Minute, // [3] element is 40 minutes, reset anchor for full scan
             1 * time.Hour,
             2 * time.Hour,
             3 * time.Hour,
