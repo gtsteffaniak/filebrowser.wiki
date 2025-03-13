@@ -2,8 +2,6 @@
 
 This version of filebrowser comes with a robust logger built-in that offers a variety of features.
 
-> Note: this requires `v0.4.0` or later
-
 ## Do I need to configure the logger?
 
 No need - by default if nothing is configured the logger writes all **INFO**, **ERROR**, **WARNING**, and **API** events to the stdout with colors enabled.
