@@ -282,4 +282,4 @@ userDefaults:
 
 #### Default Scopes configuration
 
-User default scopes are actually configured on the source, see advan
+User default scopes are actually configured on the source, see [advanced scope configuration](#Example-advanced-source-config)
