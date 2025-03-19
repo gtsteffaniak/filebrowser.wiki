@@ -78,8 +78,6 @@ frontend:
 
 ## Example Auth config:
 
-> Note: this applies to versions starting with `v0.5.1`
-
 `auth.method` is no longer used. instead, you can configure multiple auth methods via `auth.methods`:
 
 ```
@@ -239,10 +237,10 @@ userDefaults:
 - `port`: This is the port number on which the server is running. Default: `80`
 - `baseURL`: This is the base URL for the server. Default: `""`
 - `database`: This is the database file path + filename that will be created if it does not already exist. If it exists, it will use the existing file. Default `database.db`
-- `CreateUserDir`: Boolean to create user directory on user creation. Default: `false`
-- `UserHomeBasePath`: String to define user home directory base path. Default: `""`
-- `externalUrl`: String to define a domain and potentially additional subpath for shared links to use. Example "https://mydomain.com/", Default: `""`
-- `internalUrl`: String to define a domain and potentially additional subpath for internal integrations to use instead for faster communication. Example "https://192.168.1.100/", Default: `""`
+- `CreateUserDir`: Boolean to create a user directory on user creation. Path will be `<scope>/<cleaned username>` and the scope will be modified to that specific directory instead of the parent directory. Default: `false`
+- `UserHomeBasePath`: String to define the user home directory base path. Default: `""`
+- `externalUrl`: String to define a domain and potentially additional `baseURL` for shared links to use. Example "https://mydomain.com/", Default: `""`
+- `internalUrl`: String to define a domain and potentially additional `baseURL` for internal integrations to use instead for faster communication. Example "https://192.168.1.100/". Default: `""`
 - `cacheDir`: If path is defined here, that directory will be used to store file cache.
 - `sources`: list of sources to use, if nothing is provided it defaults to the current running directory. See example [configuration](#example-advanced-source-config) above.
 
@@ -253,17 +251,17 @@ userDefaults:
   - `host`: This is the host for reCAPTCHA.
   - `key`: This is the reCAPTCHA key.
   - `secret`: This is the reCAPTCHA secret.
-- `Signup`: This boolean value indicates whether user signup is enabled on the login page. NOTE: Be mindful of `userDefaults` settings if enabled. Default: `false`
-- `AdminUsername`: This is the username of the admin user. Default: `admin`
-- `AdminPassword`: This is the password of the admin user. Default: `admin`
-- `TokenExpirationHours`: this is the time in hours that the web token expires and needs renewing. Does not apply to API tokens. Default: `2`
+- `signup`: This boolean value indicates whether user signup is enabled on the login page. NOTE: Be mindful of `userDefaults` settings if enabled. Default: `false`
+- `adminUsername`: This is the username of the admin user. Default: `admin`
+- `adminPassword`: This is the password of the admin user. Default: `admin`
+- `tokenExpirationHours`: this is the time in hours that the web token expires and needs renewing. Does not apply to API tokens. Default: `2`
+- `methods`: see [Example auth config](#Example-Auth-config) for method configuration help.
 
 ### Frontend configuration settings
 
 - `name`: This is the name of the frontend.
 - `disableExternal`: This boolean value determines whether external access is disabled.
-- `disableUsedPercentage`: This boolean value determines whether used percentage is disabled.
-- `files`: This is the files configuration.
+- `disableUsedPercentage`: This boolean value determines whether the used percentage is disabled or not.
 - `theme`: This is the theme configuration.
 - `color`: This is the color configuration.
 
@@ -274,9 +272,6 @@ userDefaults:
 - `locale`: String locale configuration. Default: `en`
 - `viewMode`: This is the view mode configuration. Possible values: `normal`, `compact`, `list`, and `gallery`. default: `normal`
 - `singleClick`: This boolean value determines whether single-click is enabled. (`true` or `false`)
-- `sorting`:
-  - `by`: This is the sorting method used (e.g., "asc").
-  - `asc`: This boolean value determines the sorting order is ascending or descending. (`true` or `false`)
 - `permissions`:
   - `admin`: This boolean value determines whether admin permissions are granted.
   - `modify`: This boolean value determines whether modify permissions are granted.
@@ -284,7 +279,11 @@ userDefaults:
   - `api`: Ability to create and manage API keys.
 - `showHidden`: true/false value. Defaults to false and can be updated in the user settings. Windows hidden file properties are only supported when running the windows executable, because it relies on windows system calls.
 - `dateFormat`: This boolean value determines whether date formatting is enabled. (`true` or `false`)
+- `gallerySize`: integer from 0-9 indicating smaller to larger gallery size. Defaults to 3.
+- `ThemeColor`: user specified theme color, defaults to `blue`, can also be `red`,`green`,`violet`,`yellow` or `orange`
+- `quickDownload`: Always show the download button on files/folders in the listing view. Default: `false`
+- `disableOnlyOfficeExt`: A string of extensions to default disable onlyoffice editor for (using regular editor instead). Default: `".txt .csv .html"`
 
 #### Default Scopes configuration
 
-User default scopes are actually configured on the source, see [advanced scope configuration](#default-source-configuration)
+User default scopes are configured on the source, see [advanced scope configuration](#default-source-configuration)
