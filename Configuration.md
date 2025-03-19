@@ -112,7 +112,7 @@ server:
     - path: "/path/to/source2" # defaults with name "source2"
 ```
 
-### default source configuration.
+### default source configuration
 
 There are 3 `defaults` to consider when configuring a source:
 
@@ -130,6 +130,7 @@ server:
       config:
         defaultUserScope: "subfolder"
         defaultEnabled: true
+        createUserDir: true           # "/subfolder/username" directory will be created
 ```
 
 ## Example advanced source config:
