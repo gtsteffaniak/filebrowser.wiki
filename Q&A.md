@@ -39,6 +39,16 @@ Right now, just me as a personal hobby and some small contributions from the com
 
 I'm not looking for contributors at the moment, but if you want to me a contributor feel free to email me at info@quantumx-apps.com to see about getting contributor access.
 
+## How can there be so many updates to this repo with so few contributors?
+
+This repo has adopted a rapid development philosophy, unlike the original filebrowser. This comes down to 3 fundamental differences that I designed this repo with from the beginning:
+
+* Local development is blazingly fast. [Build times are 10x faster](https://gportal.link/blog/posts/2025/04_typescript_port_go/typescript_go/#filebrowser-quantum-frontend-build-time-mostly-javascript), this is due to several changes that were intentionally made to improve development time. This allows changes to be tested and published for PR's much faster.
+* [Comprehensive tests](https://github.com/gtsteffaniak/filebrowser/blob/main/.github/workflows/pr.yaml) on every PR to ensure the program works with the changes, testing a variety of configurations. This helps ensure PR's have minimal risk of breaking anything. The most important of these tests are the integration tests, which use playwright to navigate the UI programmatically. These tests validate that sharing, copying, moving, navigating, and previewing works on every PR.
+* [Promotion workflow](https://github.com/gtsteffaniak/filebrowser/wiki/Contributing). Rather than a PR occurring directly against `main`, it goes through a promotion process which keeps most bugs from surfacing to the releases.
+
+The goal is to allow for rapid changes which can be tested easily locally and validated automatically. With this process, there is less burden on the developer and contributor. As a result, changes big and small can happen very quickly.
+
 ## Are there plans to charge for this application?
 
 No, it will always be free to use.
