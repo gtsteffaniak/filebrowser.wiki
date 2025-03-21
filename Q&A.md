@@ -21,18 +21,6 @@ Both of these repos being open source means YOU can migrate these features if yo
 
 Please open issues and/or pull requests from a forked repo if you notice issues that should be fixed. Some changes are intentional and I may have left things broken. For example, I am not fully confident user rules work in 100% of places. When you notice things, please let me know and I will check if its an intentional change or a bug. 
 
-## Is there a way to donate or support this project?
-
-Nope... not yet! It's still "unfinished" in my opinion, so I don't want to ask for any money from it. But if you have a strong desire to donate, email info@quantumx-apps.com to get in touch.
-
-## Is there an email or phone I can contact?
-
-Yes - Please contact info@quantumx-apps.com for any off-github topics. If its related to a specific application or repo such as this filebrowser, please open an issue or pull request instead. Email is only for corrospondance unrelated to technical changes or issues.
-
-## Can I fork this repo and use it?
-
-This repo has the same license as the original filebrowser, apache-2.0. Feel free to use in any way that follows the license. I have no issues with anything personally -- its open source please do as you like. However, since this is a fork of the OG repo, I am not sure what the consequences are for a fork of this repo.
-
 ## Who are the maintainers for FileBrowser Quantum?
 
 Right now, just me as a personal hobby and some small contributions from the community. Once I can release a confident stable version, I plan to publicize this application more on social media. Hopefully, in the future I could pick up some extra contributors.
@@ -48,6 +36,18 @@ This repo has adopted a rapid development philosophy, unlike the original filebr
 * [Promotion workflow](https://github.com/gtsteffaniak/filebrowser/wiki/Contributing). Rather than a PR occurring directly against `main`, it goes through a promotion process which keeps most bugs from surfacing to the releases.
 
 The goal is to allow for rapid changes which can be tested easily locally and validated automatically. With this process, there is less burden on the developer and contributor. As a result, changes big and small can happen very quickly.
+
+## Is there a way to donate or support this project?
+
+Nope... not yet! It's still "unfinished" in my opinion, so I don't want to ask for any money from it. But if you have a strong desire to donate, email info@quantumx-apps.com to get in touch.
+
+## Is there an email or phone I can contact?
+
+Yes - Please contact info@quantumx-apps.com for any off-github topics. If its related to a specific application or repo such as this filebrowser, please open an issue or pull request instead. Email is only for corrospondance unrelated to technical changes or issues.
+
+## Can I fork this repo and use it?
+
+This repo has the same license as the original filebrowser, apache-2.0. Feel free to use in any way that follows the license. I have no issues with anything personally -- its open source please do as you like. However, since this is a fork of the OG repo, I am not sure what the consequences are for a fork of this repo.
 
 ## Are there plans to charge for this application?
 
