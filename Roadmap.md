@@ -1,4 +1,8 @@
 
+# Github Roadmap
+
+Most up-to-date status of features can be found on the [github roadmap](https://github.com/users/gtsteffaniak/projects/4).
+
 ## Upcoming releases, ordered by priority:
   - More file type previews (possibly optional via integrations): 
     - more image previews: raw image, photoshop, vector
