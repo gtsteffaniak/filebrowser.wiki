@@ -2,6 +2,7 @@
 
 1. First, install the following on your environment: make, go, and npm.
 2. Run `make setup` to get things setup and installed.
+3. Ensure your go bin directory is included in your $PATH
 
 ## Release Strategy
 
