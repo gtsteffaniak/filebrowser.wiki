@@ -5,7 +5,6 @@
   * go (>=1.23)
   * nodejs(>=20.0.0)
   * npm (>=10.9.0)
-1. Node 
 1. Run `make setup` to get things setup and installed.
 1. Ensure your go bin directory is included in your $PATH
 
