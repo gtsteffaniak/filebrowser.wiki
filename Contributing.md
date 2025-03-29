@@ -1,3 +1,7 @@
+## Local Development Requirements
+
+1. First, install the following on your environment: make, go, and npm.
+2. Run `make setup` to get things setup and installed.
 
 ## Release Strategy
 
