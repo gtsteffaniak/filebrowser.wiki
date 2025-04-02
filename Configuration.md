@@ -128,7 +128,7 @@ server:
     - path: "/path/to/source1"
     - path: "/path/to/source2"
       config:
-        defaultUserScope: "subfolder"
+        defaultUserScope: "/subfolder" # include leading slash
         defaultEnabled: true
         createUserDir: true           # "/subfolder/username" directory will be created
 ```
