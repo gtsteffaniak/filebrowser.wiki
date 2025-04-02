@@ -172,7 +172,7 @@ server:
 - `database`: This is the database file path + filename that will be created if it does not already exist. If it exists, it will use the existing file. Default `database.db`
 - `CreateUserDir`: Boolean to create a user directory on user creation. Path will be `<scope>/<cleaned username>` and the scope will be modified to that specific directory instead of the parent directory. Default: `false`
 - `UserHomeBasePath`: String to define the user home directory base path. Default: `""`
-- `externalUrl`: String to define a domain and potentially additional `baseURL` for shared links to use. Example "https://mydomain.com/", Default: `""`
+- `externalUrl`: String to define a domain and `baseURL` for shared links to use. Example `https://mydomain.com/`. If you have a baseUrl set as "/filebrowser", you'll want to include that on the external URL `https://mydomain.com/filebrowser`. Default: `""`
 - `internalUrl`: String to define a domain and potentially additional `baseURL` for internal integrations to use instead for faster communication. Example "https://192.168.1.100/". Default: `""`
 - `cacheDir`: If path is defined here, that directory will be used to store file cache.
 - `sources`: list of sources to use, if nothing is provided it defaults to the current running directory. See example [configuration](#example-advanced-source-config) above.
