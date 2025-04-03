@@ -176,7 +176,7 @@ server:
 - `internalUrl`: String to define a domain and potentially additional `baseURL` for internal integrations to use instead for faster communication. Example "https://192.168.1.100/". Default: `""`
 - `cacheDir`: If path is defined here, that directory will be used to store file cache.
 - `sources`: list of sources to use, if nothing is provided it defaults to the current running directory. See example [configuration](#example-advanced-source-config) above.
-
+- `maxArchiveSize`: the max combined total size of all files before compressing in GB. This prevents users from crashing the server by creating enormous archives that could exceed the available storage space.
 
 ### Auth configuration settings
 
