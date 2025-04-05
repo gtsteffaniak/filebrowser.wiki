@@ -91,9 +91,9 @@ In your config.yaml:
 
 ```
 server:
-  port: 80
-  root: "path/to/files"                           # this is your file path, see configuration wiki
-  #internalUrl: "http://192.168.1.100/"           # filebrowser internal URL (optional) Gives integrations local network address for faster communication.
+  sources:
+    - path: "path/to/files"              # this is your file path, see configuration wiki
+  #internalUrl: "http://192.168.1.100/"  # filebrowser internal URL (optional) Gives integrations local network address for faster communication.
 integrations:
   office:
     url: "http://<your external IP or FQDN for OpenOffice service>:80"   # eg. a public internet IP/domain
