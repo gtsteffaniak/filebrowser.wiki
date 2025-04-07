@@ -13,6 +13,9 @@ but you will need to follow the following process:
 5. If you are not using docker, just make sure you run `filebrowser -c
    config.yaml` and have a valid filebrowser config.
 
+> [!INFO]
+> If you see a fatal error creating tmp directory, that means the user executing the binary doesn't have permission to create directories in the filesystem. The OG filebrowser allows for no cache dir, but this version mandates a cache directory -- to ensure archive creation occurs on disk rather than in memory (can easily crash the server otherwise)
+
 ## Things that won't work on successful migration
 
 * share links (need to be re-created)
