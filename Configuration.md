@@ -3,7 +3,7 @@
 To try out using docker run:
 
 > [!NOTE]
-> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser`
+> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. Avoid all `dev` tags, which have changes that could alter your database.
 
 1. This will run with default config and no persistent db  -- just to try it out.  you can login with `admin/admin`:
 
