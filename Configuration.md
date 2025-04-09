@@ -2,6 +2,9 @@
 
 To try out using docker run:
 
+> [!INFO]
+> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser`
+
 1. This will run with default config and no persistent db  -- just to try it out.  you can login with `admin/admin`:
 
 ```
