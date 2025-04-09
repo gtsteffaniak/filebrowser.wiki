@@ -24,7 +24,6 @@ docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yam
 docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
 ```
 
-
 2. I recommend using docker-compose if you want to run with a persistent database:
 
 example `docker-compose.yaml`:
@@ -74,9 +73,10 @@ Alternatively, you could download your binary from [releases](https://github.com
 ```
 ./filebrowser -c <config.yaml or other /path/to/config.yaml>
 ```
-> Note: you can also specify config file via `FILEBROWSER_CONFIG` environment variable
 
-## Example frontend config:
+> [!NOTE]
+> You can also specify secrets and config file path via [Environment Variables](https://github.com/gtsteffaniak/filebrowser/wiki/Environment-Variables).
+
 ```
 frontend:
   name: "Your custom name"
