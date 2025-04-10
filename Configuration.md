@@ -2,9 +2,6 @@
 
 To try out using docker run:
 
-> [!NOTE]
-> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. Avoid all `dev` tags, which have changes that could alter your database.
-
 1. This will run with default config and no persistent db  -- just to try it out.  you can login with `admin/admin`:
 
 ```
@@ -12,6 +9,9 @@ docker run -it -v /path/to/folder:/srv -v $(pwd)/config.yaml:/home/filebrowser/c
 ```
 
 or, optionally, as a non-root filebrowser user:
+
+> [!NOTE]
+> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. Avoid all `dev` tags, which have changes that could alter your database.
 
 ```
 docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
@@ -37,6 +37,8 @@ services:
       # optional if you want db to persist - configure a path under "database" dir in config file.
       - 'database:/home/filebrowser/database'
       - 'config.yaml:/home/filebrowser/config.yaml'
+      # optional mount a temp directory to use. Generally, there is no need for this unless your user is not root or filebrowser.
+      # - './tmp/:/home/filebrowser/tmp/'
     ports:
       - '80:80'
     image: gtstef/filebrowser
