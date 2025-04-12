@@ -186,8 +186,6 @@ server:
 - `port`: This is the port number on which the server is running. Default: `80`
 - `baseURL`: This is the base URL for the server. Default: `""`
 - `database`: This is the database file path + filename that will be created if it does not already exist. If it exists, it will use the existing file. Default `database.db`
-- `CreateUserDir`: Boolean to create a user directory on user creation. Path will be `<scope>/<cleaned username>` and the scope will be modified to that specific directory instead of the parent directory. Default: `false`
-- `UserHomeBasePath`: String to define the user home directory base path. Default: `""`
 - `externalUrl`: String to define a domain and `baseURL` for shared links to use. Example `https://mydomain.com/`. If you have a baseUrl set as "/filebrowser", you'll want to include that on the external URL `https://mydomain.com/filebrowser`. Default: `""`
 - `internalUrl`: String to define a domain and potentially additional `baseURL` for internal integrations to use instead for faster communication. Example "https://192.168.1.100/". Default: `""`
 - `cacheDir`: If path is defined here, that directory will be used to store file cache.
@@ -196,15 +194,15 @@ server:
 
 ### Auth configuration settings
 
-- `recaptcha`:
-  - `host`: This is the host for reCAPTCHA.
-  - `key`: This is the reCAPTCHA key.
-  - `secret`: This is the reCAPTCHA secret.
-- `signup`: This boolean value indicates whether user signup is enabled on the login page. NOTE: Be mindful of `userDefaults` settings if enabled. Default: `false`
 - `adminUsername`: This is the username of the admin user. Default: `admin`
 - `adminPassword`: This is the password of the admin user. Default: `admin`
 - `tokenExpirationHours`: this is the time in hours that the web token expires and needs renewing. Does not apply to API tokens. Default: `2`
 - `methods`: see [Example auth config](#Example-Auth-config) for method configuration help.
+  - `methods.password.recaptcha`:
+    - `host`: This is the host for reCAPTCHA.
+    - `key`: This is the reCAPTCHA key.
+    - `secret`: This is the reCAPTCHA secret.
+  - `methods.password.signup`: This boolean value indicates whether user signup is enabled on the login page. NOTE: Be mindful of `userDefaults` settings if enabled. Default: `false`
 
 ### Frontend configuration settings
 
