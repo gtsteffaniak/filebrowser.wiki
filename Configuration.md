@@ -1,8 +1,11 @@
-## Installation
+## Getting started
+
+> [!NOTE]
+> See [full config example](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example). I recommend only configuring the settings you need.
 
 To try out using docker run:
 
-1. This will run with default config and no persistent db  -- just to try it out.  you can login with `admin/admin`:
+1. This will run with default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
 ```
 docker run -it -v /path/to/folder:/srv -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -p 80:80 gtstef/filebrowser
