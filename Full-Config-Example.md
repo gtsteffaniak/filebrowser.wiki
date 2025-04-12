@@ -123,7 +123,7 @@ integrations:
 - `externalUrl`: String to define a domain and `baseURL` for shared links to use. Example `https://mydomain.com/`. If you have a baseUrl set as "/filebrowser", you'll want to include that on the external URL `https://mydomain.com/filebrowser`. Default: `""`
 - `internalUrl`: String to define a domain and potentially additional `baseURL` for internal integrations to use instead for faster communication. Example "https://192.168.1.100/". Default: `""`
 - `cacheDir`: If path is defined here, that directory will be used to store file cache.
-- `sources`: list of sources to use, if nothing is provided it defaults to the current running directory. See example [configuration](#example-advanced-source-config) above.
+- `sources`: list of sources to use, if nothing is provided it defaults to the current running directory. See example [configuration](https://github.com/gtsteffaniak/filebrowser/wiki/Configuration#example-advanced-source-config) above.
 - `maxArchiveSize`: the max combined total size of all files before compressing in GB. This prevents users from crashing the server by creating enormous archives that could exceed the available storage space. Default: `50`
 
 ### Auth configuration settings
