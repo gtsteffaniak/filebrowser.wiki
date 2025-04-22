@@ -2,12 +2,10 @@
 
 1. First, install the following on your environment:
   * make
-  * go (>=1.23)
+  * go (>=1.24)
   * nodejs(>=20.0.0)
   * npm (>=10.9.0)
 1. Run `make setup` to get things setup and installed.
-1. Ensure your go bin directory is included in your $PATH
-
 
 ## Release Strategy
 
