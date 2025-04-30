@@ -30,7 +30,7 @@ The following office files can be opened, edited, saved, etc from inside filebro
 - ✅ Open and edit office documents
 - ✅ Enable/Disable which files open in onlyoffice in user settings
 - ✅ Create new files from the UI.
-- (planned) Office document previews in gallery mode
+- ✅ Office document previews.
 - (planned) Support for proxied onlyoffice endpoint (no need to have a client accessible endpoint)
 - (planned) Share individual or collections of office files for non-authenticated users.
 
