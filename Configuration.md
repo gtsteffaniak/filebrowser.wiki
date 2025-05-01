@@ -112,7 +112,22 @@ auth:
 
 By default, the only configured Auth method will be `password` if not configured.
 
-More Auth methods are planned for future releases, so this change allows for the flexibility to add multiple login methods.
+### Example OpenID Connect configuration (OIDC)
+
+```
+auth:
+  methods:
+    password:
+      enabled: false # set to false if you only want to allow OIDC
+    oidc:
+      enabled: true
+      clientId: "vyBrzOmcrU3OokiWEZoObdGBscw0eYPNJauBtOJr"
+      clientSecret: "gIMKbkEcckUhlGrnE2Vxi8eZhEcfxQqfwFgM0ATzk4DciHGrW2YRtQfqcpRTsmzrxEETkKvZ8yeK3sfoXnUV1IQTzqK7wxw3lEMtmeXi5clj0h7nH1rVGFq2Q3HL8zUe"
+      authorizationUrl: http://localhost/application/o/authorize/
+      tokenUrl: http://localhost/application/o/token/
+      userInfoUrl: http://localhost/application/o/userinfo/
+      scopes: "email openid profile"
+```
 
 ## Source config:
 
