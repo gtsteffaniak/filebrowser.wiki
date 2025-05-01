@@ -29,6 +29,10 @@ The preview functionality has been reworked to allow new filetypes. In the futur
 
 ![toggle](https://github.com/user-attachments/assets/bd191047-a514-4bbf-909e-f2fe2c2035d6)
 
+### Smart Scrollbar
+
+![scrollbar](https://github.com/user-attachments/assets/f1892873-5bcb-46fc-bc56-7732f8849328)
+
 ## OpenID Connect (OIDC) Authentication Support
 
 With only OpenID Connect enabled, the user will be redirected automatically to the OIDC login. If someone tries to go to the `/login` page on filebrowser, they will see:
