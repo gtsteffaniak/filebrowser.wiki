@@ -28,7 +28,7 @@ server:
       noColors: false
       json: false
   database: ""
-  sources: # validate:required,dive
+  sources:     # validate:required,dive
     - path: "" # validate:required comments:"file system path. (Can be relative)"
       name: "" # comments:"display name"
       config:
@@ -61,24 +61,24 @@ auth:
       createUser: false
       header: ""
     noauth: false
-    password: # validate:omitempty
+    password:       # validate:omitempty
       enabled: false
-      minLength: 0 # validate:omitempty,min=5
+      minLength: 0  # validate:omitempty,min=5
       signup: false # validate:omitempty
-      recaptcha: # validate:omitempty
-        host: "" # validate:required
-        key: "" # validate:required
-        secret: "" # validate:required
-    oidc: # validate:omitempty
-      enabled: false # comments:"whether to enable OIDC authentication"
-      clientId: "" # validate:required
-      clientSecret: "" # validate:required
+      recaptcha:    # validate:omitempty
+        host: ""    # validate:required
+        key: ""     # validate:required
+        secret: ""  # validate:required
+    oidc:                  # validate:omitempty
+      enabled: false       # comments:"whether to enable OIDC authentication"
+      clientId: ""         # validate:required
+      clientSecret: ""     # validate:required
       authorizationUrl: "" # validate:required
-      tokenUrl: "" # validate:required
-      userInfoUrl: "" # validate:required
-      scopes: "" # validate:required comments:"space separated list of scopes"
-      userIdentifier: "" # comments:"which attribute should be used as the username? options: email, username, name, phone_number, sub"
-      jwksUrl: "" # comments:"currently not used by filebrowser"
+      tokenUrl: ""         # validate:required
+      userInfoUrl: ""      # validate:required
+      scopes: ""           # validate:required comments:"space separated list of scopes"
+      userIdentifier: ""   # comments:"which attribute should be used as the username? options: email, username, name, phone_number, sub"
+      jwksUrl: ""          # comments:"currently not used by filebrowser"
   key: ""
   adminUsername: ""
   adminPassword: ""
@@ -89,7 +89,7 @@ frontend:
   externalLinks:
     - text: "" # validate:required
       title: ""
-      url: "" # validate:required
+      url: ""  # validate:required
 users:
   - preview:
       highQuality: false
@@ -143,8 +143,8 @@ userDefaults:
   quickDownload: false
   disableOnlyOfficeExt: ""
 integrations:
-  office: # validate:omitempty
-    url: "" # validate:required
+  office:      # validate:omitempty
+    url: ""    # validate:required
     secret: "" # validate:required
   media: # validate:omitempty
     ffmpegPath: ""
