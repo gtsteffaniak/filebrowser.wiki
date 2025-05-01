@@ -29,3 +29,16 @@ The preview functionality has been reworked to allow new filetypes. In the futur
 
 ![toggle](https://github.com/user-attachments/assets/bd191047-a514-4bbf-909e-f2fe2c2035d6)
 
+## OpenID Connect (OIDC) Authentication Support
+
+With only OpenID Connect enabled, the user will be redirected automatically to the OIDC login. If someone tries to go to the `/login` page on filebrowser, they will see:
+![image](https://github.com/user-attachments/assets/9c728ab0-dfc9-4ec9-b4d1-d0d6461a324f)
+
+If Password is also enabled, a user will see this login screen when unauthenticated:
+
+<img width="277" alt="image" src="https://github.com/user-attachments/assets/3f16eb47-e2be-4b2e-bdc6-001d0e4d1225" />
+
+The login process looks like this:
+
+![oidc](https://github.com/user-attachments/assets/5fac1b15-2ec9-4766-9330-8ef134791105)
+
