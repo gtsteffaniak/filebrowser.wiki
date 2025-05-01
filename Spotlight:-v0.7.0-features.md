@@ -42,3 +42,6 @@ The login process looks like this:
 
 ![oidc](https://github.com/user-attachments/assets/5fac1b15-2ec9-4766-9330-8ef134791105)
 
+Users in settings will show the login type for the user as well:
+
+![image](https://github.com/user-attachments/assets/59e9d49f-548b-4d18-b895-fe674c1155d9)
