@@ -11,64 +11,33 @@ Since most configs will probably not work as-is anymore, I decided to take this 
 To help with this, I wanted to provide a full config example that works in v0.6.8:
 
 ```
-# Authentication settings
-auth:
-  tokenExpirationHours: 24
-  methods:
-    proxy:
-      enabled: false         # Whether proxy auth is enabled
-      createUser: false      # Create user if not exists
-      header: "X-Auth-User"  # Header to look for user
-    noauth: false             # Whether to enable no-auth mode
-    password:
-      enabled: true          # Enable password auth
-      minLength: 8           # Minimum password length (min=5)
-      signup: true           # Enable user signup
-
-    # OpenID Connect settings
-    oidc:
-      enabled: false         # Enable OIDC
-      clientId: "client-id"  # OIDC client ID (required)
-      clientSecret: "secret" # OIDC secret (required)
-      authorizationUrl: "https://auth.example.com/auth"  # (required)
-      tokenUrl: "https://auth.example.com/token"         # (required)
-      userInfoUrl: "https://auth.example.com/userinfo"   # (required)
-      scopes: "openid email profile"                     # (required)
-      userIdentifier: "email"     # Username field (email, sub, etc.)
-      jwksUrl: ""                 # JWKS URL (optional)
-
-  key: "supersecretkey"         # HMAC key for tokens
-  adminUsername: "admin"        # Admin username
-  adminPassword: "adminpass"    # Admin password
-
-# Server settings
 server:
-  numImageProcessors: 4
+  numImageProcessors: 0
   socket: ""
-  tlsKey: "/path/to/key.pem"
-  tlsCert: "/path/to/cert.pem"
+  tlsKey: ""
+  tlsCert: ""
   disablePreviews: false
-  resizePreviews: true
+  resizePreviews: false
   disableTypeDetectionByHeader: false
-  port: 8080
-  baseURL: "/"
+  port: 0
+  baseURL: ""
   logging:
-    - levels: "info"
-      apiLevels: "warn"
-      output: "stdout"
+    - levels: ""
+      apiLevels: ""
+      output: ""
       noColors: false
       json: false
-  database: "bolt"
-  sources:
-    - path: "/srv"
-      name: "default"
+  database: ""
+  sources: # validate:required,dive
+    - path: "" # validate:required comments:"file system path. (Can be relative)"
+      name: "" # comments:"display name"
       config:
-        indexingInterval: 60
+        indexingInterval: 0
         disabled: false
-        maxWatchers: 128
+        maxWatchers: 0
         neverWatchPaths: []
-        ignoreHidden: true
-        ignoreZeroSizeFolders: true
+        ignoreHidden: false
+        ignoreZeroSizeFolders: false
         exclude:
           files: []
           folders: []
@@ -77,51 +46,109 @@ server:
           files: []
           folders: []
           fileEndsWith: []
-        defaultUserScope: ""
-        defaultEnabled: true
-        createUserDir: true
-  externalUrl: "https://example.com"
-  internalUrl: "http://internal.service"
-  cacheDir: "/tmp/cache"
-  maxArchiveSize: 2
-
-# Frontend settings
+        defaultUserScope: "" # comments:"default "" should match folders under path"
+        defaultEnabled: false
+        createUserDir: false
+  externalUrl: ""
+  internalUrl: "" # comments:"used by integrations"
+  cacheDir: ""
+  maxArchiveSize: 0
+auth:
+  tokenExpirationHours: 0
+  methods:
+    proxy: # validate:omitempty
+      enabled: false
+      createUser: false
+      header: ""
+    noauth: false
+    password: # validate:omitempty
+      enabled: false
+      minLength: 0 # validate:omitempty,min=5
+      signup: false # validate:omitempty
+      recaptcha: # validate:omitempty
+        host: "" # validate:required
+        key: "" # validate:required
+        secret: "" # validate:required
+    oidc: # validate:omitempty
+      enabled: false # comments:"whether to enable OIDC authentication"
+      clientId: "" # validate:required
+      clientSecret: "" # validate:required
+      authorizationUrl: "" # validate:required
+      tokenUrl: "" # validate:required
+      userInfoUrl: "" # validate:required
+      scopes: "" # validate:required comments:"space separated list of scopes"
+      userIdentifier: "" # comments:"which attribute should be used as the username? options: email, username, name, phone_number, sub"
+      jwksUrl: "" # comments:"currently not used by filebrowser"
+  key: ""
+  adminUsername: ""
+  adminPassword: ""
 frontend:
-  name: "filebrowser"
+  name: ""
   disableDefaultLinks: false
   disableUsedPercentage: false
   externalLinks:
-    - text: "Docs"
-      title: "Documentation"
-      url: "https://docs.example.com"
-
-# Integrations
-integrations:
-  office:
-    url: "https://onlyoffice.example.com"
-    secret: "onlyoffice-secret"
-  media:
-    ffmpegPath: "/usr/bin/ffmpeg"
-
-# User defaults
+    - text: "" # validate:required
+      title: ""
+      url: "" # validate:required
+users:
+  - preview:
+      highQuality: false
+      image: false
+      video: false
+      office: false
+      popup: false
+    stickySidebar: false
+    darkMode: false
+    lockPassword: false
+    disableSettings: false
+    locale: ""
+    viewMode: ""
+    gallerySize: 0
+    singleClick: false
+    permissions:
+      api: false
+      admin: false
+      modify: false
+      share: false
+      realtime: false
+    showHidden: false
+    dateFormat: false
+    themeColor: ""
+    quickDownload: false
+    disableOnlyOfficeExt: ""
 userDefaults:
-  stickySidebar: true
+  preview:
+    highQuality: false
+    image: false
+    video: false
+    office: false
+    popup: false
+  stickySidebar: false
   darkMode: false
-  lockPassword: true
+  lockPassword: false
   disableSettings: false
-  locale: "en"
-  viewMode: "list"
-  gallerySize: 150
-  singleClick: true
+  locale: ""
+  viewMode: ""
+  gallerySize: 0
+  singleClick: false
+  permissions:
+    api: false
+    admin: false
+    modify: false
+    share: false
+    realtime: false
   showHidden: false
   dateFormat: false
-  themeColor: "#3B82F6"
-  quickDownload: true
-  disableOnlyOfficeExt: "docx"
-  preview:
-    # replace with actual preview options
-  permissions:
-    # replace with actual permissions
+  themeColor: ""
+  quickDownload: false
+  disableOnlyOfficeExt: ""
+integrations:
+  office: # validate:omitempty
+    url: "" # validate:required
+    secret: "" # validate:required
+  media: # validate:omitempty
+    ffmpegPath: ""
+
 ```
 
 
