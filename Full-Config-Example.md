@@ -11,99 +11,117 @@ Since most configs will probably not work as-is anymore, I decided to take this 
 To help with this, I wanted to provide a full config example that works in v0.6.8:
 
 ```
-server:
-  numImageProcessors: 4
-  socket: ''
-  tlsKey: ''
-  tlsCert: ''
-  enableThumbnails: true
-  resizePreview: false
-  port: 8080
-  baseURL: /
-  logging:
-    - levels: ''
-      apiLevels: ''
-      output: stdout
-      noColors: false
-      json: false
-  database: database.db
-  sources:
-    - path: "."
-      name: backend
-      config:
-        indexingInterval: 0
-        disabled: false
-        maxWatchers: 0
-        neverWatchPaths: null
-        ignoreHidden: false
-        ignoreZeroSizeFolders: false
-        exclude:
-          files: null
-          folders: null
-          fileEndsWith: null
-        include:
-          files: null
-          folders: null
-          fileEndsWith: null
-        defaultUserScope: ''
-        defaultEnabled: true
-        createUserDir: false
-  externalUrl: ''
-  internalUrl: ''
-  cacheDir: tmp
-  maxArchiveSize: 50
+# Authentication settings
 auth:
-  tokenExpirationHours: 2
+  tokenExpirationHours: 24
   methods:
     proxy:
-      enabled: false
-      createUser: false
-      header: ''
-    noauth: false
+      enabled: false         # Whether proxy auth is enabled
+      createUser: false      # Create user if not exists
+      header: "X-Auth-User"  # Header to look for user
+    noauth: false             # Whether to enable no-auth mode
     password:
-      enabled: true
-      minLength: 5
-      signup: false
-      recaptcha:
-        host: ''
-        key: ''
-        secret: ''
-  key: ''
-  adminUsername: admin
-  adminPassword: admin
+      enabled: true          # Enable password auth
+      minLength: 8           # Minimum password length (min=5)
+      signup: true           # Enable user signup
+
+    # OpenID Connect settings
+    oidc:
+      enabled: false         # Enable OIDC
+      clientId: "client-id"  # OIDC client ID (required)
+      clientSecret: "secret" # OIDC secret (required)
+      authorizationUrl: "https://auth.example.com/auth"  # (required)
+      tokenUrl: "https://auth.example.com/token"         # (required)
+      userInfoUrl: "https://auth.example.com/userinfo"   # (required)
+      scopes: "openid email profile"                     # (required)
+      userIdentifier: "email"     # Username field (email, sub, etc.)
+      jwksUrl: ""                 # JWKS URL (optional)
+
+  key: "supersecretkey"         # HMAC key for tokens
+  adminUsername: "admin"        # Admin username
+  adminPassword: "adminpass"    # Admin password
+
+# Server settings
+server:
+  numImageProcessors: 4
+  socket: ""
+  tlsKey: "/path/to/key.pem"
+  tlsCert: "/path/to/cert.pem"
+  disablePreviews: false
+  resizePreviews: true
+  disableTypeDetectionByHeader: false
+  port: 8080
+  baseURL: "/"
+  logging:
+    - levels: "info"
+      apiLevels: "warn"
+      output: "stdout"
+      noColors: false
+      json: false
+  database: "bolt"
+  sources:
+    - path: "/srv"
+      name: "default"
+      config:
+        indexingInterval: 60
+        disabled: false
+        maxWatchers: 128
+        neverWatchPaths: []
+        ignoreHidden: true
+        ignoreZeroSizeFolders: true
+        exclude:
+          files: []
+          folders: []
+          fileEndsWith: []
+        include:
+          files: []
+          folders: []
+          fileEndsWith: []
+        defaultUserScope: ""
+        defaultEnabled: true
+        createUserDir: true
+  externalUrl: "https://example.com"
+  internalUrl: "http://internal.service"
+  cacheDir: "/tmp/cache"
+  maxArchiveSize: 2
+
+# Frontend settings
 frontend:
-  name: FileBrowser Quantum
+  name: "filebrowser"
   disableDefaultLinks: false
   disableUsedPercentage: false
   externalLinks:
-    - text: (untracked)
-      title: this is hover text
-      url: 'https://github.com/gtsteffaniak/filebrowser/releases/'
-    - text: Help
-      title: ''
-      url: 'https://github.com/gtsteffaniak/filebrowser/wiki'
-userDefaults:
-  stickySidebar: true
-  darkMode: true
-  lockPassword: false
-  locale: en
-  viewMode: normal
-  gallerySize: 3
-  singleClick: false
-  permissions:
-    api: false
-    admin: false
-    modify: false
-    share: false
-  showHidden: false
-  dateFormat: false
-  themeColor: var(--blue)
-  quickDownload: false
-  disableOnlyOfficeExt: .txt .csv .html .pdf
+    - text: "Docs"
+      title: "Documentation"
+      url: "https://docs.example.com"
+
+# Integrations
 integrations:
   office:
-    url: ''
-    secret: ''
+    url: "https://onlyoffice.example.com"
+    secret: "onlyoffice-secret"
+  media:
+    ffmpegPath: "/usr/bin/ffmpeg"
+
+# User defaults
+userDefaults:
+  stickySidebar: true
+  darkMode: false
+  lockPassword: true
+  disableSettings: false
+  locale: "en"
+  viewMode: "list"
+  gallerySize: 150
+  singleClick: true
+  showHidden: false
+  dateFormat: false
+  themeColor: "#3B82F6"
+  quickDownload: true
+  disableOnlyOfficeExt: "docx"
+  preview:
+    # replace with actual preview options
+  permissions:
+    # replace with actual permissions
 ```
 
 
