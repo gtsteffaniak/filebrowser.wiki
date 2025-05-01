@@ -8,7 +8,7 @@ I understand this can be annoying, because it means a config that worked before 
 
 Since most configs will probably not work as-is anymore, I decided to take this opportunity to also move some keys into more appropriate locations.
 
-To help with this, I wanted to provide a full config example that works in v0.6.8:
+To help with this, I wanted to provide a full config example:
 
 ```
 server:
