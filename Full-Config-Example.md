@@ -119,10 +119,11 @@ userDefaults:
   quickDownload: false
   disableOnlyOfficeExt: ""
 integrations:
-  office:      # validate:omitempty
-    url: ""    # validate:required comments:"URL to the OnlyOffice Document Server"
-    secret: "" # validate:required
+  office:           # validate:omitempty
+    url: ""         # validate:required comments:"The URL to the OnlyOffice Document Server, needs to be accessible to the user."
+    internalUrl: "" # comments:"An optional internal address that the filebrowser server can use to communicate with the OnlyOffice Document Server, could be useful to bypass proxy."
+    secret: ""      # validate:required
   media:           # validate:omitempty
-    ffmpegPath: "" # comments:"path to ffmpeg binary, including the binary name (eg. /usr/bin/ffmpeg)"
+    ffmpegPath: "" # comments:"path to ffmpeg directory with ffmpeg and ffprobe (eg. /usr/local/bin)"
 
 ```
