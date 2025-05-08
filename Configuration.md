@@ -14,7 +14,7 @@ docker run -it -v /path/to/folder:/srv -v $(pwd)/config.yaml:/home/filebrowser/c
 or, optionally, as a non-root filebrowser user:
 
 > [!NOTE]
-> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. If you want to use the media integration, please use the "media" tagged images. Avoid all `dev` tags, which have changes that could alter your database.
+> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. Avoid all `dev` tags, which have changes that could alter your database.
 
 ```
 docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
