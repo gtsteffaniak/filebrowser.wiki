@@ -56,7 +56,7 @@ Important local building tips:
 
 * `make check-all` simulates the regular tests in Git Hub, doing unit tests and lining.
 * `make test-playwright` simulates the integration tests needed for PRs.
-* if building on Windows, you will need to do the build processes manually -- for example, compiling the frontend via `npm run build`, then running the backend manually via `cd backend/ && go run . -c test_config.yaml`
+* if building on Windows, you will need to do the build processes manually -- for example, compiling the frontend via `npm run build-windows`, then running the backend manually via `cd backend/ && go run . -c test_config.yaml`
 
 ## Contributing as an official contributor
 
