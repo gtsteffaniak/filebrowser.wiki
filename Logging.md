@@ -18,6 +18,18 @@ Yes! You can log to *a file* or multiple different files each with its own setti
 
 You can configure logging with the following format:
 
+### Enable debug logging
+
+This simply adds debug logging to the standard out:
+```
+server:
+  logging:
+    - output: stdout
+      levels: "info|warning|error|debug"
+```
+
+### Write logs to file
+
 This would **only** log to file (not stdout)
 ```
 server:
