@@ -22,7 +22,6 @@ The above will enter you into a docker shell which you can run CLI commands.
 
 Here is an example password reset command:
 
-### With binary
 ```
 ./filebrowser set -u admin,newpassword
 ```
