@@ -8,6 +8,8 @@ Note: Always shut down any running service before performing any CLI operations.
 
 ## Using CLI with Docker
 
+Firstly, shutdown any running service, using `docker compose down` if needed.
+
 Resetting the password on docker requires a different command to ensure the service doesn't try to start first
 ```
 docker run -it -v $(pwd)/path/to/database.db:/home/filebrowser/database.db --entrypoint="" gtstef/filebrowser sh
