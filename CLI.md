@@ -10,7 +10,8 @@ Note: Always shut down any running service before performing any CLI operations.
 
 Firstly, shutdown any running service, using `docker compose down` if needed.
 
-Resetting the password on docker requires a different command to ensure the service doesn't try to start first
+To enter CLI commands on docker, you'll need to enter a command line session inside a docker container with your database mounted.
+
 ```
 docker run -it -v $(pwd)/path/to/database.db:/home/filebrowser/database.db --entrypoint="" gtstef/filebrowser sh
 ```
