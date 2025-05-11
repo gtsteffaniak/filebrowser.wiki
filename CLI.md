@@ -4,10 +4,22 @@ There are very few commands available. There are 3 actions done via the command 
 2. Checking the version info via `./filebrowser version`
 3. Updating the DB, which currently only supports adding users via `./filebrowser set -u username,password [-a] [-s "example/scope"]`
 
+Note: Always shut down any running service before performing any CLI operations. Only one process can access the same database file at once.
+
+## Using CLI with Docker
+
+Resetting the password on docker requires a different command to ensure the service doesn't try to start first
+```
+docker run -it -v $(pwd)/path/to/database.db:/home/filebrowser/database.db --entrypoint="" gtstef/filebrowser sh
+```
+
+The above will enter you into a docker shell which you can run CLI commands. 
+
 ## Perform Password Reset
 
 Here is an example password reset command:
 
+### With binary
 ```
 ./filebrowser set -u admin,newpassword
 ```
