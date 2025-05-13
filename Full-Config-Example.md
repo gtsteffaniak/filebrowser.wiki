@@ -90,6 +90,19 @@ frontend:
       title: ""                # "the title to display on hover"
       url: ""                  # "the url to link to"  validate:required
 userDefaults:
+  stickySidebar: false     # "keep sidebar open when navigating"
+  darkMode: false          # "should dark mode be enabled"
+  locale: ""               # "language to use: eg. de, en, or fr"
+  viewMode: ""             # "view mode to use: eg. normal, list, grid, or compact"
+  singleClick: false       # "open directory on single click, also enables middle click to open in new tab"
+  showHidden: false        # "show hidden files in the UI. On windows this includes files starting with a dot and windows hidden files"
+  dateFormat: false        # "when false, the date is relative, when true, the date is an exact timestamp"
+  gallerySize: 0           # "0-9 - the size of the gallery thumbnails"
+  themeColor: ""           # "theme color to use: eg. #ff0000, or var(--red), var(--purple), etc"
+  quickDownload: false     # "show icon to download in one click"
+  disableOnlyOfficeExt: "" # "comma separated list of file extensions to disable onlyoffice preview for"
+  lockPassword: false      # "disable the user from changing their password"
+  disableSettings: false   # "disable the user from viewing the settings page"
   preview:
     highQuality: false
     image: false
@@ -97,25 +110,12 @@ userDefaults:
     motionVideoPreview: false
     office: false
     popup: false
-  stickySidebar: false
-  darkMode: false
-  lockPassword: false
-  disableSettings: false
-  locale: ""
-  viewMode: ""
-  gallerySize: 0
-  singleClick: false
   permissions:
     api: false
     admin: false
     modify: false
     share: false
     realtime: false
-  showHidden: false
-  dateFormat: false
-  themeColor: ""
-  quickDownload: false
-  disableOnlyOfficeExt: ""
 integrations:
   office:           #  validate:omitempty
     url: ""         # "The URL to the OnlyOffice Document Server, needs to be accessible to the user."  validate:required
