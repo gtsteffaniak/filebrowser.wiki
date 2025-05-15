@@ -1,8 +1,4 @@
 
-## When will there be a stable release?
-
-Please see [roadmap](https://github.com/gtsteffaniak/filebrowser/wiki/Roadmap) for future plans -- yes a stable release will eventually come.
-
 ## Can you add FileBrowser Quantum features to the original file browser?
 
 This "Quantum" version fork was created because I wanted certain features that are a dramatic and opinionated departure from the OG filebrowser. If you look at the original filebrowser repo pull requests, you will find there are many basic features that remain open for many months or years with very little attention.
