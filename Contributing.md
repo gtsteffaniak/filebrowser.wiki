@@ -56,6 +56,7 @@ Important local building tips:
 
 * `make check-all` simulates the regular tests in Git Hub, doing unit tests and lining.
 * `make test-playwright` simulates the integration tests needed for PRs.
+* `make run` to build and run locally. Also, updates generated documentation.
 * if building on Windows, you will need to do the build processes manually -- for example, compiling the frontend via `npm run build-windows`, then running the backend manually via `cd backend/ && go run . -c test_config.yaml`
 
 ## Contributing as an official contributor
@@ -67,3 +68,16 @@ Official contributors do not need to fork the branch because they have access to
 You may want to contribute, but don't have the means or time to submit code pull requests. That's ok, you can still contribute by engaging on GitHub via GitHub issues and discussions.
 
 Please don't hesitate to open an issue for any ideas you have, but don't want to open a pull request directly.
+
+## Updating Translations
+
+There are two situations where translations will need to be updated:
+
+1. If existing translations can be improved, or certain languages are missing translations
+
+In this situation, a contributor would update the [language files](https://github.com/gtsteffaniak/filebrowser/tree/main/frontend/src/i18n) with the corresponding language attribute. By updating these files, they should automatically update the UI for those languages.
+
+You can identify the language fields that need updating by (preferably) finding and replacing the existing text you want. If you are having trouble locating it, you can navigate to the corresponding `*.vue` file to update it in [frontend/src/
+](https://github.com/gtsteffaniak/filebrowser/tree/main/frontend/src)
+2. A new addition you are adding has raw text somewhere in the component or no matching field. You will need to define a new field in the [en.json](https://github.com/gtsteffaniak/filebrowser/blob/main/frontend/src/i18n/en.json) (which is the master language file), and then cd into frontend set your DEEPL API token (will need [free account](https://www.deepl.com/en/your-account) created to get API token), and run `npm run i18n:sync` which will auto-generate the other language fields. You may then modify as needed.
+
