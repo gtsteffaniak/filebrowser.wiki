@@ -67,16 +67,15 @@ auth:
         host: ""    #  validate:required
         key: ""     #  validate:required
         secret: ""  #  validate:required
-    oidc:                  #  validate:omitempty
-      enabled: false       # "whether to enable OIDC authentication"
-      clientId: ""         # "client id of the OIDC application"  validate:required
-      clientSecret: ""     # "client secret of the OIDC application"  validate:required
-      authorizationUrl: "" # "authorization URL of the OIDC provider"  validate:required
-      tokenUrl: ""         # "token URL of the OIDC provider"  validate:required
-      userInfoUrl: ""      # "user info URL of the OIDC provider"  validate:required
-      scopes: ""           # "space separated list of scopes to request from the OIDC provider"  validate:required
-      userIdentifier: ""   # "optional: which attribute should be used as the username? options: email, username, name, phone_number, sub"
-      jwksUrl: ""          # "currently not used by filebrowser"
+    oidc:                     #  validate:omitempty
+      enabled: false          # "whether to enable OIDC authentication"
+      clientId: ""            # "client id of the OIDC application"
+      clientSecret: ""        # "client secret of the OIDC application"
+      issuerUrl: ""           # "authorization URL of the OIDC provider"
+      scopes: ""              # "scopes to request from the OIDC provider"
+      userIdentifier: ""      # "the user identifier to use for authentication. Default is "username", can be "email" or "username", or "phone""
+      disableVerifyTLS: false # "disable TLS verification for the OIDC provider. This is insecure and should only be used for testing."
+      logoutRedirectUrl: ""   # "if provider logout url is provided, filebrowser will also redirect to logout url. Custom logout query params are respected."
   key: ""                  # "the key used to sign the JWT tokens. If not set, a random key will be generated."
   adminUsername: ""        # "the username of the admin user. If not set, the default is "admin"."
   adminPassword: ""        # "the password of the admin user. If not set, the default is "admin"."
@@ -116,6 +115,7 @@ userDefaults:
     modify: false
     share: false
     realtime: false
+  loginMethod: "" # "login method to use: eg. password, proxy, oidc"
 integrations:
   office:           #  validate:omitempty
     url: ""         # "The URL to the OnlyOffice Document Server, needs to be accessible to the user."  validate:required
