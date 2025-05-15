@@ -131,9 +131,7 @@ auth:
       enabled: true
       clientId: "vyBrzOmcrU3OokiWEZoObdGBscw0eYPNJauBtOJr"
       clientSecret: "gIMKbkEcckUhlGrnE2Vxi8eZhEcfxQqfwFgM0ATzk4DciHGrW2YRtQfqcpRTsmzrxEETkKvZ8yeK3sfoXnUV1IQTzqK7wxw3lEMtmeXi5clj0h7nH1rVGFq2Q3HL8zUe"
-      authorizationUrl: http://localhost/application/o/authorize/
-      tokenUrl: http://localhost/application/o/token/
-      userInfoUrl: http://localhost/application/o/userinfo/
+      issuerUrl: http://localhost/application/
       scopes: "email openid profile"
 ```
 
