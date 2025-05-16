@@ -3,9 +3,9 @@
 > [!NOTE]
 > See [full config example](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example). I recommend only configuring the settings you need.
 
-## Secrets
+> [!NOTE]
+> You can also specify secrets and config file path via [Environment Variables](https://github.com/gtsteffaniak/filebrowser/wiki/Environment-Variables).
 
-You can also specify secrets and config file path via [Environment Variables](https://github.com/gtsteffaniak/filebrowser/wiki/Environment-Variables).
 
 ## Frontend Configuration
 
