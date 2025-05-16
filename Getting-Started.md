@@ -1,37 +1,45 @@
-## Getting started
+# Try it out
+
+How to try out filebrowser -- no persistent database
+
+### with docker
+To try out using docker run, (changes will not be saved on exit):
+1. This will run with default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
+
+```
+docker run -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser
+```
+
+### without docker
+
+Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and download the executable that matches your platform.
+
+> [!NOTE]
+> You may need to enable executable permissions first. And platforms like macos will block and require allowing in **security & privacy** settings 
+> <img width="500" src="https://github.com/user-attachments/assets/18748696-dd85-4bed-96cb-a4db8bfcec96" title="Example Macos">
+
+By default, without a config file, you can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
+
+# Configuring your application
 
 > [!NOTE]
 > See [full config example](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example). I recommend only configuring the settings you need.
 
-To try out using docker run, (changes will not be saved on exit):
-
-1. This will run with default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
-
-```
-docker run -it -v /path/to/folder:/srv -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -p 80:80 gtstef/filebrowser
-```
-
-or, optionally, as a non-root filebrowser user:
-
+## Docker considerations
 > [!NOTE]
 > docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. Avoid all `dev` tags, which have changes that could alter your database.
 
-```
-docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
-```
-
-> [!WARNING]
-> When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
+non-root filebrowser user in docker is possible. When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
 
 ```
 docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
 ```
 
+## Docker Compose
 2. I recommend using docker-compose if you want to run with a persistent database:
 
 example `docker-compose.yaml`:
 
-  - with local storage
 ```
 services:
   filebrowser:
@@ -45,7 +53,7 @@ services:
     ports:
       - '80:80'
     image: gtstef/filebrowser
-    # optionally run as non-root filebrowser user
+    # Optionally run as non-root filebrowser user
     #user: filebrowser
     restart: always
 ```
@@ -59,38 +67,13 @@ server:
   sources:
     - path: /folder # corresponds to the folder mounted above in docker-compose
 ```
+## Secrets
 
-  - with network share
+You can also specify secrets and config file path via [Environment Variables](https://github.com/gtsteffaniak/filebrowser/wiki/Environment-Variables).
 
-```
-services:
-  filebrowser:
-    volumes:
-      - 'share:/share'
-      # optional if you want db to persist - configure a path under "database" dir in config file.
-      - './database:/home/filebrowser/database'
-      - './config.yaml:/home/filebrowser/config.yaml'
-    ports:
-      - '80:80'
-    image: gtstef/filebrowser
-    restart: always
-volumes:
-  share:
-    driver_opts:
-      type: cifs
-      o: "username=admin,password=password,rw" # enter valid info here
-      device: "//192.168.1.100/share/"         # enter valid info here
+## Frontend Configuration
 
-```
-
-Alternatively, you could download your binary from [releases](https://github.com/gtsteffaniak/filebrowser/releases) and run with your custom config file:
-
-```
-./filebrowser -c <config.yaml or other /path/to/config.yaml>
-```
-
-> [!NOTE]
-> You can also specify secrets and config file path via [Environment Variables](https://github.com/gtsteffaniak/filebrowser/wiki/Environment-Variables).
+An example frontend configuration in your config.yaml:
 
 ```
 frontend:
@@ -122,7 +105,7 @@ auth:
 
 By default, the only configured Auth method will be `password` if not configured.
 
-### Example Media integration
+## Example Media integration
 
 ```
 integrations:
@@ -145,7 +128,7 @@ auth:
       scopes: "email openid profile"
 ```
 
-## Source config:
+## Example Source config:
 
 Two source config:
 
@@ -180,7 +163,7 @@ server:
         createUserDir: true           # "/subfolder/username" directory will be created
 ```
 
-## Example advanced source config:
+### Example advanced source config:
 
 
 with advanced config:
@@ -204,6 +187,6 @@ server:
             - "-hidden.jpg"
 ```
 
-#### Default Scopes configuration
+### Default Scopes configuration
 
 User default scopes are configured on the source, see [advanced scope configuration](#default-source-configuration)
