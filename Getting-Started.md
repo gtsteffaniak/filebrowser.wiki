@@ -66,4 +66,5 @@ server:
     - path: /folder # corresponds to the folder mounted above in docker-compose
 ```
 
+## Whats next?
 Ready to configure Filebrowser more? See [configuration wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Configuration-And-Examples).
