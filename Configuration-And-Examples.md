@@ -50,7 +50,7 @@ server:
 
 ### Example advanced source config:
 
-with advanced config:
+with more advanced config:
 
 ```
 server:
@@ -91,7 +91,7 @@ auth:
 
 By default, the only configured Auth method will be `password` if not configured.
 
-## Example Media integration
+## Media integration
 
 ```
 integrations:
@@ -99,7 +99,7 @@ integrations:
     ffmpegPath: "/usr/local/bin" # wherever you have both ffmpeg and ffprobe installed at
 ```
 
-## Example OpenID Connect configuration (OIDC)
+## OpenID Connect configuration (OIDC)
 
 ```
 auth:
