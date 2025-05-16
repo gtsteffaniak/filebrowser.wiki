@@ -3,7 +3,7 @@
 > [!NOTE]
 > See [full config example](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example). I recommend only configuring the settings you need.
 
-To try out using docker run:
+To try out using docker run, (changes will not be saved on exit):
 
 1. This will run with default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
@@ -48,6 +48,16 @@ services:
     # optionally run as non-root filebrowser user
     #user: filebrowser
     restart: always
+```
+
+Then, make sure to mount a modified config file that points to the database file you want to use:
+
+```
+server:
+  port: 80
+  database: "database/database.db" # placing in the database directory so it shows up on the host with that volume mounted in `docker-compose.yaml`.
+  sources:
+    - path: /folder # corresponds to the folder mounted above in docker-compose
 ```
 
   - with network share
