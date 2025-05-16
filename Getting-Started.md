@@ -19,3 +19,7 @@ Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and downl
 > <img width="500" src="https://github.com/user-attachments/assets/18748696-dd85-4bed-96cb-a4db8bfcec96" title="Example Macos">
 
 By default, without a config file, you can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
+
+### What next?
+
+Ready to configure Filebrowser more? see configuration wiki.
