@@ -1,6 +1,6 @@
 # This page describes all of the (optional) environment variables 
 
-The preferred configuration method is to use the config.yaml. However, environment variables are available for secrets and developer purposes.
+The preferred configuration method is to use the config.yaml. However, environment variables are available for **secrets** to **specify config**, and for **developer purposes**.
 
 Here is a list of variables:
 
