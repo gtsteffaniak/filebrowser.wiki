@@ -116,6 +116,35 @@ auth:
       disableVerifyTLS: false #optional
 ```
 
+
+### Example Authelia OIDC Authentication
+```
+      - client_id: xxx
+        client_name: filebrowser
+        client_secret: xxx
+        public: false
+        authorization_policy: two_factor
+        scopes:
+          - openid
+          - email
+          - profile
+        grant_types:
+          - 'authorization_code' # required
+        redirect_uris:
+          - https://files.example.com/api/auth/oidc/callback
+        userinfo_signing_algorithm: none
+        token_endpoint_auth_method: client_secret_basic
+```
+Filebrowser:
+```
+    oidc:
+      enabled: true
+      clientId: "xxx"
+      clientSecret: "xxx"
+      issuerUrl: "https://auth.example.com"
+      scopes: "email openid profile"
+```
+
 ## Frontend Configuration Example
 
 An example frontend configuration in your config.yaml:
