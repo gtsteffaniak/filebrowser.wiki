@@ -4,7 +4,7 @@ A config needs to be validated using a few simple rules:
 1. required fields, such as `server.sources` and different keys based on the settings that you add.
 1. some additional light validation, such as min values for things like `minLength` for password config if provided.
 
-# full config example
+# Full Config Example
 
 > [!NOTE]
 > You can view the current full config output by going to `{basePath}/static/config.generated.yaml` with an authenticated user.
