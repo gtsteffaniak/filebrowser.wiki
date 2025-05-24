@@ -2,7 +2,9 @@
 
 How to try out filebrowser -- no persistent database
 
-### with docker
+### with docker 
+<img width="200" src="https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/ywjqppks5ffcnbfjuttq" title="docker">
+
 To try out using docker run, (changes will not be saved on exit):
 1. This will run with default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
@@ -11,6 +13,7 @@ docker run -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser
 ```
 
 ### without docker
+<img width="200" src="https://upload.wikimedia.org/wikipedia/commons/8/85/ExecutableBinaryIcon.png" title="binary">
 
 Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and download the executable that matches your platform.
 
