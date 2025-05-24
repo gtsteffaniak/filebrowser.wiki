@@ -20,8 +20,13 @@ Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and downl
 
 By default, without a config file, you can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
 
-### What next?
+### What is a config file? What should I use?
 
+By default, starting v0.7.5 will run without a config file with a default source being the current directory.
+
+However, a config file is **generally necessary**, you can download [this example config](https://github.com/gtsteffaniak/filebrowser/blob/main/backend/config.yaml) and modify as needed with your sources path (absolute or relative paths are allowed).
+
+### What next?
 
 ## Docker considerations
 > [!NOTE]
