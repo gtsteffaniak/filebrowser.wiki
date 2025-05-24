@@ -19,7 +19,8 @@ Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and downl
 
 > [!NOTE]
 > You may need to enable executable permissions first. And platforms like macos will block and require allowing in **security & privacy** settings 
-> <img width="500" src="https://github.com/user-attachments/assets/18748696-dd85-4bed-96cb-a4db8bfcec96" title="Example Macos">
+>
+> <img width="400" src="https://github.com/user-attachments/assets/18748696-dd85-4bed-96cb-a4db8bfcec96" title="Example Macos">
 
 By default, without a config file, you can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
 
