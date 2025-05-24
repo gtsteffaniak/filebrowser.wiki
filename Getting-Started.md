@@ -33,8 +33,6 @@ However, a config file is **generally necessary**, you can download [this exampl
 > [!NOTE]
 > A full list of config file options can be found on the [full config example wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example).
 
-### What next?
-
 ## Docker considerations
 > [!NOTE]
 > docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. Avoid all `dev` tags, which have changes that could alter your database.
