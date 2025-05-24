@@ -30,6 +30,9 @@ By default, starting v0.7.5 will run without a config file with a default source
 
 However, a config file is **generally necessary**, you can download [this example config](https://github.com/gtsteffaniak/filebrowser/blob/main/backend/config.yaml) and modify as needed with your sources path (absolute or relative paths are allowed).
 
+> [!NOTE]
+> A full list of config file options can be found on the [full config example wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example).
+
 ### What next?
 
 ## Docker considerations
