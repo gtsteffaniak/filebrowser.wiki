@@ -22,11 +22,13 @@ Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and downl
 >
 > <img width="400" src="https://github.com/user-attachments/assets/18748696-dd85-4bed-96cb-a4db8bfcec96" title="Example Macos">
 
-By default, without a config file, you can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
+You can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
+
+If you don't have a config file yet, you can generate one interactively with `.\filebrowser.exe setup`, which will ask a few questions and optionally backup/move any database you might have created by accident.
 
 ### What is a config file? What should I use?
 
-By default, starting v0.7.5 will run without a config file with a default source being the current directory.
+By default, starting v0.7.5 will run without a config file, with a default source being the current directory.
 
 However, a config file is **generally necessary**, you can download [this example config](https://github.com/gtsteffaniak/filebrowser/blob/main/backend/config.yaml) and modify as needed with your sources path (absolute or relative paths are allowed).
 
