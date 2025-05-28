@@ -27,6 +27,7 @@ server:
       noColors: false                     # disable colors in the output
       json: false                         # output in json format, currently not supported
       utc: false                          # use UTC time in the output instead of local time
+  debugMedia: false                       # output ffmpeg stdout for media integration -- careful can produces lots of output!
   database: database.db                   # path to the database file
   sources:                                #  validate:required,dive
     - path: /relative/or/absolute/path    # file system path. (Can be relative)  validate:required
@@ -47,7 +48,7 @@ server:
           folders: []
           fileEndsWith: []
         defaultUserScope: /               # default "/" should match folders under path
-        defaultEnabled: false             # should be added as a default source for new users?
+        defaultEnabled: true              # should be added as a default source for new users?
         createUserDir: false              # create a user directory for each user
   externalUrl: ""                         # used by share links if set
   internalUrl: ""                         # used by integrations if set, this is the url that an integration service will use to communicate with filebrowser
@@ -63,12 +64,13 @@ auth:
     noauth: false                         # if set to true, overrides all other auth methods and disables authentication
     password:                             #  validate:omitempty
       enabled: true
-      minLength: 5                        #  validate:omitempty,min=5
-      signup: false                       # currently not used by filebrowser  validate:omitempty
+      minLength: 5                        # minimum pasword length required.  validate:omitempty,min=5
+      signup: false                       # allow signups on login page if enabled -- not secure.  validate:omitempty
       recaptcha:                          # recaptcha config, only used if signup is enabled  validate:omitempty
         host: ""                          #  validate:required
         key: ""                           #  validate:required
         secret: ""                        #  validate:required
+      enforcedOtp: false                  # if set to true, TOTP is enforced for all password users users. Otherwise, users can choose to enable TOTP.
     oidc:                                 #  validate:omitempty
       enabled: false                      # whether to enable OIDC authentication
       clientId: ""                        # client id of the OIDC application
@@ -82,6 +84,7 @@ auth:
   adminUsername: admin                    # the username of the admin user. If not set, the default is "admin".
   adminPassword: admin                    # the password of the admin user. If not set, the default is "admin".
   resetAdminOnStart: false                # if set to true, the admin user will be reset to the default username and password on startup.
+  totpSecret: ""                          # secret used to encrypt TOTP secrets
 frontend:
   name: FileBrowser Quantum               # display name
   disableDefaultLinks: false              # disable default links in the sidebar
@@ -128,6 +131,5 @@ integrations:
     secret: ""                            #  validate:required
   media:                                  #  validate:omitempty
     ffmpegPath: ""                        # path to ffmpeg directory with ffmpeg and ffprobe (eg. /usr/local/bin)
-
 
 ```
