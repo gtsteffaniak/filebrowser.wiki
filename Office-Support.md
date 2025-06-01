@@ -1,6 +1,6 @@
 FileBrowser Quantum has office file support, but it is **not enabled by default**.
 
-## What Office files are supported?
+## What Office files are supported for viewing?
 
 The following office files can be opened, edited, saved, etc from inside filebrowser quantum:
 
