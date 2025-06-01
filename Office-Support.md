@@ -25,6 +25,30 @@ The following office files can be opened, edited, saved, etc from inside filebro
 .djvu, .docxf, .oform, .oxps, .pdf, .xps
 ```
 
+## Office documents with preview support
+
+If you have only office running and the integration added, the preview support is the same as file support.
+
+However, if you are using the main docker image without any only office integration, the following filetypes will get previews:
+
+   - supported native document preview types:
+     - ".pdf",  // PDF
+     - ".xps",  // XPS
+     - ".epub", // EPUB
+     - ".mobi", // MOBI
+     - ".fb2",  // FB2
+     - ".cbz",  // CBZ
+     - ".svg",  // SVG
+     - ".txt",  // TXT
+     - ".doc",  // DOC
+     - ".docx", // DOCX
+     - ".ppt",  // PPT
+     - ".pptx", // PPTX
+     - ".xls",  // excel xls
+     - ".xlsx", // exel XLSX
+     - ".hwp",  // HWP
+     - ".hwp",  // HWPX
+
 ## Additional features available
 
 - ✅ Open and edit office documents
