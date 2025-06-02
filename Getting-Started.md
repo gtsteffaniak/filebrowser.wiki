@@ -5,11 +5,21 @@ How to try out filebrowser -- no persistent database
 ### with docker 
 <img width="100" src="https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/ywjqppks5ffcnbfjuttq" title="docker">
 
+#### Available docker images
+
+images are available from dockerhub `gtstef/filebrowser` and github ghcr `ghcr.io/gtsteffaniak/filebrowser`
+
+|image tag|size|features|description|
+|---|---|---|---|
+| latest, beta  | 600 MB | ffmpeg and some document preview support | this is the main image, which currently has the most features. Use this if you are working with documents -- even if you intend to include office integration. |
+| beta-slim, slim  | 200 MB | ffmpeg | this includes ffmpeg for video previews but not office file previews |
+| dev |  200 MB | unstable, has ongoing new changes | No not use |
+
 To try out using docker run, (changes will not be saved on exit):
-1. This will run with default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
+1. This will run with the default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
 ```
-docker run -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser
+docker run -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta-min
 ```
 
 ### without docker
@@ -34,10 +44,6 @@ However, a config file is **generally necessary**, you can download [this exampl
 
 > [!NOTE]
 > A full list of config file options can be found on the [full config example wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example).
-
-## Docker considerations
-> [!NOTE]
-> docker images are found at `gtstef/filebrowser` and `ghcr.io/gtsteffaniak/filebrowser` -- use `beta`, `stable` tags. Avoid all `dev` tags, which have changes that could alter your database.
 
 non-root filebrowser user in docker is possible. When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
 
