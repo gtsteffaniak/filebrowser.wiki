@@ -14,6 +14,9 @@ server
   sources:
     - path: "/path/to/source"
       name: optional-name
+auth:
+  methods:
+    noauth: true
 ```
 Two source config:
 
