@@ -77,12 +77,12 @@ server:
 
 ```
 auth:
-  signup: false
   methods:
     noauth: false
     password:
       enabled: true
       minLength: 7  # set min password length requirement -- defaults to 5 if unset
+      signup: false
     proxy:
       enabled: true
       header: "proxy-user"  # header which should container username
