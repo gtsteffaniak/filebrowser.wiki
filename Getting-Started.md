@@ -9,11 +9,11 @@ How to try out filebrowser -- no persistent database
 
 images are available from dockerhub `gtstef/filebrowser` and github ghcr `ghcr.io/gtsteffaniak/filebrowser`
 
-|image tag|size|features|description|
+|image tag|Download Size|features|description|
 |---|---|---|---|
-| latest, beta  | 600 MB | ffmpeg and some document preview support | this is the main image, which currently has the most features. Use this if you are working with documents -- even if you intend to include office integration. |
-| beta-slim, slim  | 200 MB | ffmpeg | this includes ffmpeg for video previews but not office file previews |
-| dev |  200 MB | unstable, has ongoing new changes | No not use |
+| latest, beta  | 180 MB | ffmpeg and some document preview support | this is the main image, which currently has the most features. Use this if you are working with documents -- even if you intend to include office integration. |
+| beta-slim, slim  | 25 MB | core functionality | does not include media or office support in any way |
+| dev |  180 MB | unstable, has ongoing new changes | No not use |
 
 To try out using docker run, (changes will not be saved on exit):
 1. This will run with the default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
