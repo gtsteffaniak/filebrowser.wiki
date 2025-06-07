@@ -1,4 +1,14 @@
-FileBrowser Quantum has office file support, but it is **not enabled by default**.
+FileBrowser Quantum has multiple levels of office file support:
+
+By default:
+- image preview support for certain files.
+- basic docx and epub viewer
+
+With office integration configured:
+- a wider range of image preview file types
+- full office editor and collaboration features.
+
+The later requires an "onlyoffice" service running somewhere that you have access to.
 
 ## What Office files are supported for viewing?
 
@@ -39,13 +49,11 @@ However, if you are using the main docker image without any only office integrat
      - ".fb2",  // FB2
      - ".cbz",  // CBZ
      - ".svg",  // SVG
-     - ".txt",  // TXT
-     - ".doc",  // DOC
+     - ".txt",  // any text files
      - ".docx", // DOCX
      - ".ppt",  // PPT
      - ".pptx", // PPTX
-     - ".xls",  // excel xls
-     - ".xlsx", // exel XLSX
+     - ".xlsx", // excel XLSX
      - ".hwp",  // HWP
      - ".hwp",  // HWPX
 
