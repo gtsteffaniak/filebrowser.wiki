@@ -24,7 +24,7 @@ The above will enter you into a docker shell which you can run CLI commands.
 Here is an example password reset command:
 
 ```
-./filebrowser set -u admin,newpassword
+./filebrowser set -u admin,newpassword -c path/to/custom-config.yaml
 ```
 
 ## Create new user
@@ -32,7 +32,7 @@ Here is an example password reset command:
 here is an example user creation:
 
 ```
-./filebrowser set -u joe,password -c custom-config.yaml
+./filebrowser set -u joe,password -c path/to/custom-config.yaml
 ```
 
 Note: Be sure to include your config path if it is not the default -- so user defaults get applied
@@ -42,5 +42,5 @@ Note: Be sure to include your config path if it is not the default -- so user de
 You can also "promote" a user to admin via command line, (which also means a password reset at this time):
 
 ```
-./filebrowser set -u joe,newpassword -a
+./filebrowser set -u joe,newpassword -a -c path/to/custom-config.yaml
 ```
