@@ -104,19 +104,25 @@ integrations:
 
 ## OpenID Connect configuration (OIDC)
 
+
+filebrowser oidc config
 ```
 auth:
   methods:
     password:
       enabled: false # set to false if you only want to allow OIDC
     oidc:
-      enabled: true
-      clientId: "vyBrzOmcrU3OokiWEZoObdGBscw0eYPNJauBtOJr"
-      clientSecret: "gIMKbkEcckUhlGrnE2Vxi8eZhEcfxQqfwFgM0ATzk4DciHGrW2YRtQfqcpRTsmzrxEETkKvZ8yeK3sfoXnUV1IQTzqK7wxw3lEMtmeXi5clj0h7nH1rVGFq2Q3HL8zUe"
-      issuerUrl: http://localhost/application/
-      scopes: "email openid profile"
-      logoutRedirectUrl: #optional
-      disableVerifyTLS: false #optional
+      enabled: true                              # whether to enable OIDC authentication
+      clientId: "xxx"                            # client id of the OIDC application
+      clientSecret: "xxx"                        # client secret of the OIDC application
+      issuerUrl: "http://localhost/application/" # authorization URL of the OIDC provider
+      scopes: "email openid profile"             # scopes to request from the OIDC provider
+      userIdentifier: "username"     # the user identifier to use for authentication. Default is "username", can be "email" or "username", or "phone"
+      disableVerifyTLS: false        # disable TLS verification for the OIDC provider. This is insecure and should only be used for testing.
+      logoutRedirectUrl: ""          # if provider logout url is provided, filebrowser will also redirect to logout url. Custom logout query params are respected.
+      createUser: true               # create user if it does not exist
+      adminGroup: "authentik Admins" # if set, users in this group will be granted admin privileges.
+
 ```
 
 
@@ -137,15 +143,6 @@ auth:
           - https://files.example.com/api/auth/oidc/callback
         userinfo_signing_algorithm: none
         token_endpoint_auth_method: client_secret_basic
-```
-Filebrowser:
-```
-    oidc:
-      enabled: true
-      clientId: "xxx"
-      clientSecret: "xxx"
-      issuerUrl: "https://auth.example.com"
-      scopes: "email openid profile"
 ```
 
 ## Frontend Configuration Example
