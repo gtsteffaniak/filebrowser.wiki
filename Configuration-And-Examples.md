@@ -104,8 +104,9 @@ integrations:
 
 ## OpenID Connect configuration (OIDC)
 
+Enabling OIDC on FileBrowser Quantum is easy and requires two main changes:
 
-filebrowser oidc config
+Firstly, you must add your OIDC provider information to the config.yaml, such as:
 ```
 auth:
   methods:
@@ -125,6 +126,9 @@ auth:
 
 ```
 
+Then, the next step is to provide your OIDC provider such as Authelia or Authentik with a valid "callback URL" , so it can redirect a valid login back to filebrowser. Typically, this will be the external URL, but you may also provide an internal callback as well. An example callback URL would be `https://localhost:8080/api/auth/oidc/callback` where `localhost:8080` is your filebrowser domain. 
+
+Note, if your have a non-default baseURL defined in your filebrowser config or proxy, your callback should include that.
 
 ### Example Authelia OIDC Authentication
 ```
