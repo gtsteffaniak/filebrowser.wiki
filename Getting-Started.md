@@ -19,7 +19,7 @@ To try out using docker run, (changes will not be saved on exit):
 1. This will run with the default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
 ```
-docker run -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta-min
+docker run -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta
 ```
 
 ### without docker
