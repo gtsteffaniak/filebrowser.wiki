@@ -28,4 +28,6 @@ My ultimate vision for this free software is:
 * A powerhouse for additional features that nothing else offers: a full-featured jobs manager, advanced media player, and media converter, and tons of tools like duplicate file detection, file security scanning, all are general visions -- nothing concrete.
 * A robust metrics dashboard that shows user activity, system activity, job activity, API activity, etc.
 
-None of this would be possible without creating this forked repo. 
+None of this would be possible without creating this forked repo.
+
+Now, check out the [getting started wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Getting-Started) to test it out!
