@@ -34,7 +34,11 @@ Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and downl
 
 You can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
 
-If you don't have a config file yet, you can generate one interactively with `.\filebrowser.exe setup`, which will ask a few questions and optionally backup/move any database you might have created by accident.
+
+> [!TIP]
+> If you don't have a config file yet, you can generate one interactively with `.\filebrowser.exe setup`, which will ask a few questions and optionally backup/move any database you might have created by accident.
+
+
 
 ### What is a config file? What should I use?
 
