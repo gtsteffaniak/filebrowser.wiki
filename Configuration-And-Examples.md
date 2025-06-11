@@ -3,7 +3,7 @@
 > [!NOTE]
 > See [full config example](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example). I recommend only configuring the settings you need.
 
-> [!NOTE]
+> [!TIP]
 > You can also use [Environment Variables](https://github.com/gtsteffaniak/filebrowser/wiki/Environment-Variables) to specify secrets and config file path.
 
 ## Server Config Examples
