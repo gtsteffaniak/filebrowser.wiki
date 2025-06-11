@@ -76,7 +76,7 @@ server:
 
 ## Auth config Examples
 
-`auth.method` is no longer used. instead, you can configure multiple auth methods via `auth.methods`:
+You can configure multiple auth methods via `auth.methods`, without any configuration it defaults to password auth:
 
 ```
 auth:
