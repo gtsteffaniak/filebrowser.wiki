@@ -89,4 +89,4 @@ server:
 ```
 
 ## Whats next?
-Ready to configure Filebrowser more? See [configuration wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Configuration-And-Examples).
+Want to configure your FileBrowser more? See [configuration wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Configuration-And-Examples).
