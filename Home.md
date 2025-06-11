@@ -25,7 +25,7 @@ My ultimate vision for this free software is:
 
 * Minimal system requirements and configuration setup. Make it easy and accessible. In the future, I would even prefer to get office support working without any configuration right out-of-the-box, with Docker (just like the media integration). That's a goal I have.
 * Feature parity with paid and free alternative options.
-* A powerhouse for additional features that nothing else offers: a full-featured jobs manager, advanced media player, and media converter, optionally enterprise-grade scalability (external database and caching for scaling), and tons of tools like duplicate file detection, file security scanning, all are general visions -- nothing concrete.
+* A powerhouse for additional features that nothing else offers: a full-featured jobs manager, advanced media player, and media converter, and tons of tools like duplicate file detection, file security scanning, all are general visions -- nothing concrete.
 * A robust metrics dashboard that shows user activity, system activity, job activity, API activity, etc.
 
 None of this would be possible without creating this forked repo. 
