@@ -15,7 +15,7 @@ Both of these repos being open source means YOU can migrate these features if yo
 
 ## I notice a lot of things that don't work like the original file browser repo, how can I get this fixed?
 
-Please open issues and/or pull requests from a forked repo if you notice issues that should be fixed. Some changes are intentional and I may have left things broken. For example, I am not fully confident user rules work in 100% of places. When you notice things, please let me know and I will check if its an intentional change or a bug. 
+Please open issues and/or pull requests from a forked repo if you notice issues that should be fixed. Some changes are intentional and I may have left things broken. Please let me know and I will check if its an intentional change or a bug. 
 
 ## Who are the maintainers for FileBrowser Quantum?
 
