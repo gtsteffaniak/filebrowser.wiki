@@ -52,7 +52,7 @@ The scan behavior is still 4 quick scans at a given interval, followed by a 5th 
 
 ### System requirements
 
-You can expect FileBrowser Quantum to use 100 MB of RAM for a typical installation. If you have many files and folders then the requirement could climb to multiple Gigabytes. Please monitor your system on the first run to know your specific requirements.
+You can expect FileBrowser Quantum to use 100MB-500MB of RAM for a typical installation. If you have many files and folders then the requirement could climb to multiple Gigabytes. Please monitor your system on the first run to know your specific requirements.
 
 ### Why does FileBrowser Quantum index the way it does?
 
