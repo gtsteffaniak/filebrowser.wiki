@@ -15,8 +15,8 @@ server
     - path: "/path/to/source"
       name: optional-name
 auth:
-  methods:
-    noauth: true
+  adminUsername: admin
+  adminPassword: admin
 ```
 Two source config:
 
