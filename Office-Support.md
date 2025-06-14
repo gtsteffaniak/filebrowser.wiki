@@ -64,6 +64,7 @@ However, if you are using the main docker image without any only office integrat
 - ✅ Create new files from the UI.
 - ✅ Office document previews.
 - (planned) Share individual or collections of office files for non-authenticated users.
+- (planned) rich view-only document viewer without any onlyoffice integration required.
 
 ## How To enable these Office Features?
 
