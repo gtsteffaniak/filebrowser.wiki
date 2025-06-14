@@ -1,6 +1,6 @@
 # Try it out
 
-How to try out filebrowser -- no persistent database
+How to try out filebrowser -- no persistent database (default username and password is admin/admin)
 
 ### with docker 
 <img width="100" src="https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/ywjqppks5ffcnbfjuttq" title="docker">
