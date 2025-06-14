@@ -85,7 +85,6 @@ Then, make sure to mount a modified config file that points to the database file
 
 ```
 server:
-  port: 80
   sources:
     - path: /folder # corresponds to the folder mounted above in docker-compose
 auth:
