@@ -19,7 +19,7 @@ To try out using docker run, (changes will not be saved on exit):
 1. This will run with the default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
 ```
-docker run -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta
+docker run -d -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta
 ```
 
 ### without docker
@@ -37,8 +37,6 @@ You can execute the program (via running `.\filebrowser.exe -c config.yaml` on w
 
 > [!TIP]
 > If you don't have a config file yet, you can generate one interactively with `.\filebrowser.exe setup`, which will ask a few questions and optionally backup/move any database you might have created by accident.
-
-
 
 ### What is a config file? What should I use?
 
@@ -66,8 +64,8 @@ services:
     volumes:
       - '/path/to/folder:/folder'
       # optional if you want db to persist - configure a path under "database" dir in config file.
-      - 'database:/home/filebrowser/database'
-      - 'config.yaml:/home/filebrowser/config.yaml'
+      - './database:/home/filebrowser/database'
+      - './config.yaml:/home/filebrowser/config.yaml'
       # optional mount a temp directory to use. Generally, there is no need for this unless your user is not root or filebrowser.
       # - './tmp/:/home/filebrowser/tmp/'
     ports:
@@ -75,7 +73,7 @@ services:
     image: gtstef/filebrowser
     # Optionally run as non-root filebrowser user
     #user: filebrowser
-    restart: always
+    restart: unless-stopped
 ```
 
 Then, make sure to mount a modified config file that points to the database file you want to use:
@@ -86,6 +84,9 @@ server:
   database: "database/database.db" # placing in the database directory so it shows up on the host with that volume mounted in `docker-compose.yaml`.
   sources:
     - path: /folder # corresponds to the folder mounted above in docker-compose
+auth:
+  adminUsername: admin
+  adminPassword: admin
 ```
 
 ## Whats next?
