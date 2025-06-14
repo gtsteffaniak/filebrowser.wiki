@@ -1,4 +1,4 @@
-FileBrowser Quantum has multiple levels of office file support, editing documents requires additional configuration and services.
+FileBrowser Quantum has multiple levels of office file support. If you want to edit documents, that is supported but requires additional configuration and services.
 
 By default:
 - image preview support for certain files.
