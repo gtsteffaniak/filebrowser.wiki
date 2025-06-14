@@ -63,7 +63,6 @@ However, if you are using the main docker image without any only office integrat
 - ✅ Enable/Disable which files open in onlyoffice in user settings
 - ✅ Create new files from the UI.
 - ✅ Office document previews.
-- (planned) Support for proxied onlyoffice endpoint (no need to have a client accessible endpoint)
 - (planned) Share individual or collections of office files for non-authenticated users.
 
 ## How To enable these Office Features?
