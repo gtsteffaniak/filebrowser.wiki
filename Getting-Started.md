@@ -25,7 +25,7 @@ docker run -d -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowse
 ### without docker
 <img width="100" src="https://upload.wikimedia.org/wikipedia/commons/8/85/ExecutableBinaryIcon.png" title="binary">
 
-Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and download the executable that matches your platform.
+Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and download the executable that matches your platform. Remember to [install ffmpeg](https://phoenixnap.com/kb/ffmpeg-windows) on your system if you want video preview support.
 
 > [!NOTE]
 > You may need to enable executable permissions first. And platforms like macos will block and require allowing in **security & privacy** settings 
