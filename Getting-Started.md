@@ -19,8 +19,10 @@ To try out using docker run, (changes will not be saved on exit):
 1. This will run with the default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
 ```
-docker run -d -it -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta
+docker run -d -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta
 ```
+
+you should be able to access the files from `/path/to/your/folder/to/use` when you visit your machines http://localhost:80/ address on a browser
 
 ### without docker
 <img width="100" src="https://upload.wikimedia.org/wikipedia/commons/8/85/ExecutableBinaryIcon.png" title="binary">
@@ -46,11 +48,12 @@ However, a config file is **generally necessary**, you can download [this exampl
 > [!NOTE]
 > A full list of config file options can be found on the [full config example wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example).
 
-Non-root filebrowser user in docker is possible. When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
+On docker, Non-root filebrowser user in docker is possible. When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
 
 ```
-docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
+docker run -u filebrowser -d -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
 ```
+You should be able to access the files from `/path/to/folder` when you visit your machine's http://localhost:80/ address on a browser
 
 ## Docker Compose
 
@@ -71,7 +74,7 @@ services:
       # Advanced: If you plan to run with a different user besides root or filebrowser, you will need to mount a tmp directory.
       # - './tmp/:/home/filebrowser/tmp/'
     ports:
-      - '80:80'
+      - '80:80' # the left 80 is the port **you will use** to access. The right 80 is the container port that **must match the config.yaml**
     image: gtstef/filebrowser
     # Optionally run as non-root filebrowser user
     #user: filebrowser
