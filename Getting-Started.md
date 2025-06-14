@@ -32,8 +32,7 @@ Go to [releases](https://github.com/gtsteffaniak/filebrowser/releases) and downl
 >
 > <img width="400" src="https://github.com/user-attachments/assets/18748696-dd85-4bed-96cb-a4db8bfcec96" title="Example Macos">
 
-You can execute the program (via running `.\filebrowser.exe -c config.yaml` on windows or `./filebrowser -c config.yaml` on other platforms).
-
+You can execute the program (via running `.\filebrowser.exe -c path\to\config.yaml` on windows or `./filebrowser -c path/to/config.yaml` on other platforms).
 
 > [!TIP]
 > If you don't have a config file yet, you can generate one interactively with `.\filebrowser.exe setup`, which will ask a few questions and optionally backup/move any database you might have created by accident.
@@ -47,26 +46,29 @@ However, a config file is **generally necessary**, you can download [this exampl
 > [!NOTE]
 > A full list of config file options can be found on the [full config example wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example).
 
-non-root filebrowser user in docker is possible. When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
+Non-root filebrowser user in docker is possible. When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
 
 ```
 docker run -u filebrowser -it -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
 ```
 
 ## Docker Compose
-2. I recommend using docker-compose if you want to run with a persistent database:
 
-example `docker-compose.yaml`:
+I recommend using docker-compose if you want to run with a persistent database. 
+
+First, create a directory `data` and add a config file `data/config.yaml` which you can use [this example config.yaml](https://github.com/gtsteffaniak/filebrowser/blob/main/backend/config.yaml) as reference.
+
+Then create a docker compose file like this example `docker-compose.yaml`:
 
 ```
 services:
   filebrowser:
+    environment:
+      FILEBROWSER_CONFIG: "data/config.yaml" #
     volumes:
-      - '/path/to/folder:/folder'
-      # optional if you want db to persist - configure a path under "database" dir in config file.
-      - './database:/home/filebrowser/database'
-      - './config.yaml:/home/filebrowser/config.yaml'
-      # optional mount a temp directory to use. Generally, there is no need for this unless your user is not root or filebrowser.
+      - '/path/to/folder:/folder' # Never mount root "/" directory to docker, always choose a sub-folder with your data.
+      - './data:/home/filebrowser/data' # mount the data folder you created with the config file.
+      # Advanced: If you plan to run with a different user besides root or filebrowser, you will need to mount a tmp directory.
       # - './tmp/:/home/filebrowser/tmp/'
     ports:
       - '80:80'
@@ -81,7 +83,6 @@ Then, make sure to mount a modified config file that points to the database file
 ```
 server:
   port: 80
-  database: "database/database.db" # placing in the database directory so it shows up on the host with that volume mounted in `docker-compose.yaml`.
   sources:
     - path: /folder # corresponds to the folder mounted above in docker-compose
 auth:
@@ -89,5 +90,5 @@ auth:
   adminPassword: admin
 ```
 
-## Whats next?
+## What's next?
 Want to configure your FileBrowser more? See [configuration wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Configuration-And-Examples).
