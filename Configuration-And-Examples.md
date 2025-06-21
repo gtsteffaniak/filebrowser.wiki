@@ -111,7 +111,7 @@ Firstly, you must add your OIDC provider information to the config.yaml, such as
 `issuerUrl` is the domain used to fetch the well-known endpoint. This can be different for each provider, but here are some common examples:
 
 1. **Authentik/Authelia**: `https://domain.com/application/o/filebrowser/` where `filebrowser` is the name of the provider.
-2. **Pocket ID**: `https://domain.com/` ([see example](https://github.com/gtsteffaniak/filebrowser/issues/816#issuecomment-2993027663))
+2. **Pocket ID**: `https://domain.com/` ([see example](https://github.com/gtsteffaniak/filebrowser/issues/816#issuecomment-2993195649))
 
 ```
 auth:
