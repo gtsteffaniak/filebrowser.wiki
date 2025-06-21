@@ -4,9 +4,9 @@ The preferred configuration method is to use the config.yaml. However, environme
 
 Here is a list of variables:
 
+ * `FILEBROWSER_CONFIG`: used if valid and no config argument is provided to cli.
  * `FILEBROWSER_ADMIN_PASSWORD`: applies to `auth.adminPassword`.
  * `FILEBROWSER_ONLYOFFICE_SECRET`: applies to `integrations.office.secret`.
- * `FILEBROWSER_CONFIG`: used if valid and no config argument is provided to cli.
  * `FILEBROWSER_DATABASE`: applies to `server.database`.
  * `FILEBROWSER_FFMPEG_PATH`: applies to `integrations.media.ffmpegPath`.
  * `FILEBROWSER_OIDC_CLIENT_ID`: applies to `auth.methods.oidc.clientId`.
