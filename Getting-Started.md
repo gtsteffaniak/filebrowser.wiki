@@ -68,6 +68,7 @@ services:
   filebrowser:
     environment:
       FILEBROWSER_CONFIG: "data/config.yaml"
+      FILEBROWSER_ADMIN_PASSWORD: admin
     volumes:
       - '/path/to/folder:/folder' # Never mount root "/" directory to docker, always choose a sub-folder with your data.
       - './data:/home/filebrowser/data' # mount the data folder you created with the config file.
@@ -89,7 +90,6 @@ server:
     - path: /folder # corresponds to the folder mounted above in docker-compose
 auth:
   adminUsername: admin
-  adminPassword: admin
 ```
 
 ## What's next?
