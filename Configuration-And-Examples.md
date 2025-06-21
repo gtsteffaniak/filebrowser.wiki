@@ -107,6 +107,12 @@ integrations:
 Enabling OIDC on FileBrowser Quantum is easy and requires two main changes:
 
 Firstly, you must add your OIDC provider information to the config.yaml, such as:
+
+`issuerUrl` is the domain used to fetch the well-known endpoint. This can be different for each provider, but here are some common examples:
+
+1. **Authentik/Authelia**: `https://domain.com/application/o/filebrowser/` where `filebrowser` is the name of the provider.
+2. **Pocket ID**: `https://domain.com/` ([see example](https://github.com/gtsteffaniak/filebrowser/issues/816#issuecomment-2993027663))
+
 ```
 auth:
   methods:
@@ -116,7 +122,7 @@ auth:
       enabled: true                              # whether to enable OIDC authentication
       clientId: "xxx"                            # client id of the OIDC application
       clientSecret: "xxx"                        # client secret of the OIDC application
-      issuerUrl: "http://localhost/application/" # authorization URL of the OIDC provider
+      issuerUrl: "http://localhost/application/" # URL of the OIDC provider
       scopes: "email openid profile"             # scopes to request from the OIDC provider
       userIdentifier: "username"     # the user identifier to use for authentication. Default is "username", can be "email" or "username", or "phone"
       disableVerifyTLS: false        # disable TLS verification for the OIDC provider. This is insecure and should only be used for testing.
@@ -126,9 +132,9 @@ auth:
 
 ```
 
-Then, the next step is to provide your OIDC provider such as Authelia or Authentik with a valid "callback URL" , so it can redirect a valid login back to filebrowser. Typically, this will be the external URL, but you may also provide an internal callback as well. An example callback URL would be `https://localhost:8080/api/auth/oidc/callback` where `localhost:8080` is your filebrowser domain. 
+Then, the next step is to provide your OIDC provider such as Authelia or Authentik with a valid "callback URL" , so it can redirect a valid login back to filebrowser. Typically, this will be the external URL, but you may also provide an internal callback as well. An example callback URL would be `https://localhost:8080/api/auth/oidc/callback`, where `localhost:8080` is your filebrowser domain. 
 
-Note, if your have a non-default baseURL defined in your filebrowser config or proxy, your callback should include that.
+Note, if you have a non-default baseURL defined in your filebrowser config or proxy, your callback should include that.
 
 ### Example Authelia OIDC Authentication
 ```
