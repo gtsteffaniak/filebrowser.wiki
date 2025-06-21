@@ -67,7 +67,7 @@ Then create a docker compose file like this example `docker-compose.yaml`:
 services:
   filebrowser:
     environment:
-      FILEBROWSER_CONFIG: "data/config.yaml" #
+      FILEBROWSER_CONFIG: "data/config.yaml"
     volumes:
       - '/path/to/folder:/folder' # Never mount root "/" directory to docker, always choose a sub-folder with your data.
       - './data:/home/filebrowser/data' # mount the data folder you created with the config file.
