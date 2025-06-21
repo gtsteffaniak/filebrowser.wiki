@@ -61,13 +61,14 @@ server:
   sources:
     - name: "mysource" # optional, otherwise the source gets named the folder name
       path: "/mnt/folder"
-      config: # config is totally optional, defaults applied if not configured
-        exclude:
+      config:
+        disableIndexing: false # if set to true, nothing gets indexed but is still viewable in the UI
+        exclude: # these items will be excluded from both the UI and indexing
           files:
-            - "/myfile.txt" # for example, corresponds to "/mnt/folder/myfile.txt"
-            - "/subfolder/another.txt"
+            - "myfile.txt" # for example, corresponds to "/mnt/folder/myfile.txt"
+            - "subfolder/another.txt"
           folders:
-            - "/subfolder/ignoreMe"
+            - "subfolder/ignoreMe"
           fileEndsWith:
             - ".zip" # excludes any files that end with ".zip"
             - ".tar.gz"
@@ -154,6 +155,8 @@ Note, if you have a non-default baseURL defined in your filebrowser config or pr
         userinfo_signing_algorithm: none
         token_endpoint_auth_method: client_secret_basic
 ```
+## Advanced Index config example
+
 
 ## Frontend Configuration Example
 
