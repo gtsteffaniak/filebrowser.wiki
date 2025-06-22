@@ -125,7 +125,7 @@ auth:
       clientSecret: "xxx"                        # client secret of the OIDC application
       issuerUrl: "http://localhost/application/o/filebrowser/" # URL of the OIDC provider
       scopes: "email openid profile"             # scopes to request from the OIDC provider
-      userIdentifier: "preferred_username"       # the attribute used as username. Default is "preferred_username", can also be "email" or "username", or "phone"
+      userIdentifier: "preferred_username"       # the attribute used as username. Default/typical is "preferred_username", can also be "email" or "username", or "phone"
       disableVerifyTLS: false        # disable TLS verification for the OIDC provider. This is insecure and should only be used for testing.
       logoutRedirectUrl: ""          # if provider logout url is provided, filebrowser will also redirect to logout url. Custom logout query params are respected.
       createUser: true               # create user if it does not exist
