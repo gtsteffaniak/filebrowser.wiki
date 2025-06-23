@@ -7,7 +7,7 @@ A config needs to be validated using a few simple rules:
 # Full Config Example
 
 > [!NOTE]
-> You can view the current full config output by going to `{basePath}/static/config.generated.yaml` with an authenticated user.
+> You can view the default full config for the version you are running by going to `{basePath}/static/config.generated.yaml` with an authenticated user.
 
 ```
 server:
