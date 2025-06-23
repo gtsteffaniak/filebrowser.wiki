@@ -22,7 +22,7 @@ The above will enter you into a docker shell which you can run CLI commands.
 ## Perform Password Reset
 
 > [!NOTE]
-> A password reset also resets and disables 2FA OTP tokens.
+> A password reset also resets and disables 2FA OTP.
 
 Here is an example password reset command:
 
