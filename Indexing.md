@@ -41,7 +41,7 @@ The `scan interval` is the break time between scans and does not include the tim
    - A quick scan **cannot** detect when a file has been updated, for example when you save a file and the size increases.
    - A `full scan` is a complete re-indexing. This is always more disk and computationally intense but will capture individual file changes.
 4. The `smart scan interval` changes based on several things. A `simple` complexity enables scans every 1 minute if changes happen frequently and a maximum full scan interval of every 100 minutes. `high` complexity indicates a minimum scanning interval of 10 minutes.
-   - **under 10,000 folders** or **Under 3 seconds** to index is awlays considered `simple` complexity.
+   - **under 10,000 folders** or **Under 3 seconds** to index is always considered `simple` complexity.
    - **more than 500,000 folders** or **Over 2 minutes** to index is always considered `high` complexity.
 
 ### Manual Scanning Interval
@@ -50,7 +50,9 @@ If you don't like the behavior of smart scanning, you can configure set interval
 
 The scan behavior is still 4 quick scans at a given interval, followed by a 5th full scan.
 
-### System requirements
+### System Requirements
+
+(See [poll](https://github.com/gtsteffaniak/filebrowser/discussions/787) on how much memory is used.)
 
 You can expect FileBrowser Quantum to use 100MB-500MB of RAM for a typical installation. If you have many files and folders then the requirement could climb to multiple Gigabytes. Please monitor your system on the first run to know your specific requirements.
 
