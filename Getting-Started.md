@@ -1,13 +1,13 @@
 # Try it out
 
-How to try out filebrowser -- no persistent database (default username and password is admin/admin)
+How to try out FileBrowser Quantum
 
 ### with docker 
 <img width="100" src="https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/ywjqppks5ffcnbfjuttq" title="docker">
 
 #### Available docker images
 
-images are available from dockerhub `gtstef/filebrowser` and github ghcr `ghcr.io/gtsteffaniak/filebrowser`
+Images are available from Dockerhub `gtstef/filebrowser` and GitHub ghcr `ghcr.io/gtsteffaniak/filebrowser`
 
 |image tag|Download Size|features|description|
 |---|---|---|---|
@@ -19,10 +19,11 @@ To try out using docker run, (changes will not be saved on exit):
 1. This will run with the default config and no persistent db  -- just to try it out.  You can log in with `admin/admin`:
 
 ```
+# no persistent database (default username and password is admin/admin)
 docker run -d -v /path/to/your/folder/to/use:/srv -p 80:80 gtstef/filebrowser:beta
 ```
 
-you should be able to access the files from `/path/to/your/folder/to/use` when you visit your machines http://localhost:80/ address on a browser
+You should be able to access the files from `/path/to/your/folder/to/use` when you visit your machine's http://localhost:80/ address on a browser
 
 ### without docker
 <img width="100" src="https://upload.wikimedia.org/wikipedia/commons/8/85/ExecutableBinaryIcon.png" title="binary">
