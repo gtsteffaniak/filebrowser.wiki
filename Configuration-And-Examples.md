@@ -129,7 +129,7 @@ auth:
       disableVerifyTLS: false        # disable TLS verification for the OIDC provider. This is insecure and should only be used for testing.
       logoutRedirectUrl: ""          # if provider logout url is provided, filebrowser will also redirect to logout url. Custom logout query params are respected.
       createUser: true               # create user if it does not exist
-      adminGroup: "authentik Admins" # if set, users in this group will be granted admin privileges.
+      adminGroup: "authentik Admins" # if set, OIDC will manage whether a user is `admin` or not.
 
 ```
 
