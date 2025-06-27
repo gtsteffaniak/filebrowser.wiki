@@ -53,7 +53,7 @@ server:
 
 ### Example advanced source config:
 
-with more advanced config:
+with more advanced config including exclusions
 
 ```
 server:
@@ -64,15 +64,21 @@ server:
       config:
         disableIndexing: false # if set to true, nothing gets indexed but is still viewable in the UI
         exclude: # these items will be excluded from both the UI and indexing
-          files:
-            - "myfile.txt" # for example, corresponds to "/mnt/folder/myfile.txt"
-            - "subfolder/another.txt"
-          folders:
-            - "subfolder/ignoreMe"
+          filePaths:
+            - "myfile.txt"            # corresponds to "/mnt/folder/myfile.txt"
+            - "subfolder/another.txt" # corresponds to "/mnt/folder/subfolder/another.txt"
+          folderPaths:
+            - "subfolder/ignoreMe"    # excludes exact folder path (only one folder)
+          fileNames:
+            - "ignoreMe.txt"          # excludes all files named this
+          folderNames:
+            - "ignoreAllFolders"      # excludes all folders named this
           fileEndsWith:
-            - ".zip" # excludes any files that end with ".zip"
+            - ".zip"                  # excludes any files that end with ".zip"
             - ".tar.gz"
             - "-hidden.jpg"
+          folderEndsWith:
+            - "-backups"              # excludes any folders that end with "-backups"
 ```
 
 ## Auth config Examples
