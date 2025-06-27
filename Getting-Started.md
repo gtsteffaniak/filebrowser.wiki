@@ -70,11 +70,12 @@ services:
     environment:
       FILEBROWSER_CONFIG: "data/config.yaml"
       FILEBROWSER_ADMIN_PASSWORD: admin
+      #TZ="America/New_York" # optionally set your local timezone https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
     volumes:
       - '/path/to/folder:/folder' # Never mount root "/" directory to docker, always choose a sub-folder with your data.
       - './data:/home/filebrowser/data' # mount the data folder you created with the config file.
       # Advanced: If you plan to run with a different user besides root or filebrowser, you will need to mount a tmp directory.
-      # - './tmp/:/home/filebrowser/tmp/'
+      #- './tmp/:/home/filebrowser/tmp/'
     ports:
       - '80:80' # the left 80 is the port **you will use** to access. The right 80 is the container port that **must match the config.yaml**
     image: gtstef/filebrowser
