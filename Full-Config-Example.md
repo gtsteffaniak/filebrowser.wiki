@@ -11,7 +11,7 @@ A config needs to be validated using a few simple rules:
 
 ```
 server:
-  numImageProcessors: 14                  # number of concurrent image processing jobs used to create previews, default is number of cpu cores available.
+  numImageProcessors: 8                   # number of concurrent image processing jobs used to create previews, default is number of cpu cores available.
   socket: ""                              # socket to listen on
   tlsKey: ""                              # path to TLS key
   tlsCert: ""                             # path to TLS cert
@@ -40,7 +40,7 @@ server:
         exclude:                          # exclude files and folders from indexing, if include is not set
           hidden: false                   # exclude hidden files and folders.
           ignoreZeroSizeFolders: false    # ignore folders with 0 size
-          filesPaths: []
+          filePaths: []
           folderPaths: []
           fileNames: []
           folderNames: []
