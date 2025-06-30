@@ -59,8 +59,8 @@ with more advanced config including exclusions
 server:
   port: 80
   sources:
-    - name: "mysource" # optional, otherwise the source gets named the folder name
-      path: "/mnt/folder"
+    - path: "/mnt/folder"
+      name: "mysource" # optional, otherwise the source gets named the folder name
       config:
         disableIndexing: false # if set to true, nothing gets indexed but is still viewable in the UI
         exclude: # these items will be excluded from both the UI and indexing
