@@ -70,7 +70,7 @@ services:
     environment:
       FILEBROWSER_CONFIG: "data/config.yaml"
       FILEBROWSER_ADMIN_PASSWORD: admin
-      #TZ="America/New_York" # optionally set your local timezone https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+      #TZ: "America/New_York" # optionally set your local timezone https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
     volumes:
       - '/path/to/folder:/folder' # Never mount root "/" directory to docker, always choose a sub-folder with your data.
       - './data:/home/filebrowser/data' # mount the data folder you created with the config file.
