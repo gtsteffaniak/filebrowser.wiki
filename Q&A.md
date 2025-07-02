@@ -35,7 +35,10 @@ The goal is to allow for rapid changes which can be tested easily locally and va
 
 ## Is there a way to donate or support this project?
 
-Nope... not yet! It's still "unfinished" in my opinion, so I don't want to ask for any money from it. But if you have a strong desire to donate, email info@quantumx-apps.com to get in touch.
+Donations are appreciated and accepted in two forms:
+
+1. Donate [via paypal](https://www.paypal.com/donate/?business=W5XKNXHJM2WPE&no_recurring=0&currency_code=USD)
+2. Donate via bitcoin: `bc1qm92lhqgrqhdqhfd2rdp94g5gt0gljlh6wu9mt2`
 
 ## Is there an email or phone I can contact?
 
