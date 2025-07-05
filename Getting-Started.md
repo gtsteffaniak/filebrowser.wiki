@@ -89,7 +89,7 @@ server:
   sources:
     - path: /folder # corresponds to the folder mounted above in docker-compose
       config:
-        defayltEnabled: true # add source for all users by default 
+        defaultEnabled: true # add source for all users by default 
 auth:
   adminUsername: admin
 ```
