@@ -32,7 +32,7 @@ server:
 
 There are 3 `defaults` to consider when configuring a source:
 
-1. What users get access to the source by default? This is configured via `defaultEnabled` config. There is **always** 1 source minimum configured for a user. You can specify exactly which one if you specify this, otherwise, the first source in the list will be considered `defaultEnabled: true`.
+1. What users get access to the source by default? This is configured via `defaultEnabled` config.
 2. What is the default user scope for a source? This is configured via `defaultUserScope` config. This is the default scope a user gets when a new user is created and the scopes aren't specified. However, when creating a user via the UI, you must define scopes, which mostly apply to API and CLI user creation.
 3. Should a user directory be automatically created? This is configured via the `createUserDir` config. The default is `false`; it needs to be set to `true` to automatically happen on user creation. When `true`, the defaultUserScope is the base directory.
    - if you change sources, the new source will create user directories in the scope given on startup if they don't exist.
