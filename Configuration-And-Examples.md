@@ -14,6 +14,8 @@ server
   sources:
     - path: "/path/to/source"
       name: optional-name
+      config:
+        defaultEnabled: true # this gives the source to all users by default.
 auth:
   adminUsername: admin
   adminPassword: admin
