@@ -172,10 +172,12 @@ An example frontend configuration in your config.yaml:
 
 ```
 frontend:
-  name: "Your custom name"
-  disableDefaultLinks: true
+  name: "My FileBrowser"                  # display name
+  disableDefaultLinks: false              # disable default links in the sidebar
+  disableUsedPercentage: false            # disable used percentage for the sources in the sidebar
   externalLinks:
-    - text: "Your custom link text"
-      url: "https://example.com"
-      title: "hover over me text"
+    - text: my home page                  # the text to display on the link  validate:required
+      title: my home page                 # the title to display on hover
+      url: https://domain.com/            # the url to link to  validate:required
+  disableNavButtons: false                # disable the nav buttons in the sidebar
 ```
