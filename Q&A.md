@@ -35,7 +35,7 @@ The goal is to allow for rapid changes which can be tested easily locally and va
 
 ## Is there a way to donate or support this project?
 
-Donations are appreciated and accepted in two forms:
+I spend a lot of time reviewing dozens of notifications each day for feature request and bugfixes from the community. If you would like to share your support by donating, there are a couple options:
 
 1. Donate [via paypal](https://www.paypal.com/donate/?business=W5XKNXHJM2WPE&no_recurring=0&currency_code=USD)
 2. Donate via bitcoin: `bc1qm92lhqgrqhdqhfd2rdp94g5gt0gljlh6wu9mt2`
