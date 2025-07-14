@@ -23,6 +23,13 @@ Right now, just me as a personal hobby and some small contributions from the com
 
 I'm not looking for contributors at the moment, but if you want to me a contributor feel free to email me at info@quantumx-apps.com to see about getting contributor access.
 
+## Is there a way to donate or support this project?
+
+I spend a lot of time reviewing dozens of notifications each day for feature request and bugfixes from the community. If you would like to share your support by donating, there are a couple options:
+
+1. Donate [via paypal](https://www.paypal.com/donate/?business=W5XKNXHJM2WPE&no_recurring=0&currency_code=USD)
+2. Donate via bitcoin: `bc1qm92lhqgrqhdqhfd2rdp94g5gt0gljlh6wu9mt2`
+
 ## How can there be so many updates to this repo with so few contributors?
 
 This repo has adopted a rapid development philosophy, unlike the original filebrowser. This comes down to 3 fundamental differences that I designed this repo with from the beginning:
@@ -32,13 +39,6 @@ This repo has adopted a rapid development philosophy, unlike the original filebr
 * [Promotion workflow](https://github.com/gtsteffaniak/filebrowser/wiki/Contributing). Rather than a PR occurring directly against `main`, it goes through a promotion process which keeps most bugs from surfacing to the releases.
 
 The goal is to allow for rapid changes which can be tested easily locally and validated automatically. With this process, there is less burden on the developer and contributor. As a result, changes big and small can happen very quickly.
-
-## Is there a way to donate or support this project?
-
-I spend a lot of time reviewing dozens of notifications each day for feature request and bugfixes from the community. If you would like to share your support by donating, there are a couple options:
-
-1. Donate [via paypal](https://www.paypal.com/donate/?business=W5XKNXHJM2WPE&no_recurring=0&currency_code=USD)
-2. Donate via bitcoin: `bc1qm92lhqgrqhdqhfd2rdp94g5gt0gljlh6wu9mt2`
 
 ## Is there an email or phone I can contact?
 
