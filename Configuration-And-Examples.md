@@ -138,11 +138,10 @@ auth:
       logoutRedirectUrl: ""          # if provider logout url is provided, filebrowser will also redirect to logout url. Custom logout query params are respected.
       createUser: true               # create user if it does not exist
       adminGroup: "authentik Admins" # if set, OIDC will manage whether a user is `admin` or not.
+```
 
 > [!TIP]
 > If you want an automatic flow to your OIDC provider, you'll need to disable password auth so OIDC is the only option. Once there are no other login methods, filebrowser will automatically redirect to your provider login screen if the user isn't authenticated.
-
-```
 
 Then, the next step is to provide your OIDC provider such as Authelia or Authentik with a valid "callback URL" , so it can redirect a valid login back to filebrowser. Typically, this will be the external URL, but you may also provide an internal callback as well. An example callback URL would be `https://localhost:8080/api/auth/oidc/callback`, where `localhost:8080` is your filebrowser domain. 
 
