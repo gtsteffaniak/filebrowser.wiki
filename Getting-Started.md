@@ -47,7 +47,11 @@ You can run without a config file, but a config file is **generally necessary**,
 > [!NOTE]
 > A full list of config file options can be found on the [full config example wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example).
 
-On docker, Non-root filebrowser user in docker is possible. When running as `non-root` or `filebrowser` make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary). By default the filebrowser attempts to create `tmp` directory in current directory.
+> [!CAUTION]
+> The Docker image comes with a non-root "filebrowser". When running as `non-root` (Unraid installations typically) make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary).
+
+
+By default, the filebrowser attempts to create `tmp` directory in the current directory.
 
 ```
 docker run -u filebrowser -d -v $(pwd)/config.yaml:/home/filebrowser/config.yaml -v /path/to/folder:/srv -p 80:80 gtstef/filebrowser
