@@ -47,7 +47,7 @@ You can run without a config file, but a config file is **generally necessary**,
 > [!NOTE]
 > A full list of config file options can be found on the [full config example wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Full-Config-Example).
 
-> [!CAUTION]
+> [!WARNING]
 > The Docker image comes with a non-root "filebrowser". When running as `non-root` (Unraid installations typically) make sure you either specify a `server.cacheDir` that points to a directory the user has permission to (creating one beforehand if necessary).
 
 
