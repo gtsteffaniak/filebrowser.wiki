@@ -75,7 +75,7 @@ services:
     volumes:
       - '/path/to/folder:/folder' # Never mount root "/" directory to docker, always choose a sub-folder with your data.
       - './data:/home/filebrowser/data' # mount the data folder you created with the config file.
-      # Advanced: If you plan to run with a different user besides root or filebrowser, you will need to mount a tmp directory.
+      # (and if unraid)  If you plan to run with a different user besides root or filebrowser, you will need to mount a tmp directory.
       #- './tmp/:/home/filebrowser/tmp/'
     ports:
       - '80:80' # the left 80 is the port **you will use** to access. The right 80 is the container port that **must match the config.yaml**
