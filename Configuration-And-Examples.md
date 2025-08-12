@@ -10,7 +10,7 @@
 
 You will need to define a source for filebrowser to run, here's a minimal example
 ```
-server
+server:
   sources:
     - path: "/path/to/source"
       name: optional-name
