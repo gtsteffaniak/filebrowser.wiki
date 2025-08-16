@@ -1,5 +1,9 @@
 # File Browser Access Control Rules
 
+> [!INFO]
+> Requires version 0.8.0 or greater
+
+
 This document explains how access control rules work in FileBrowser Quantum, including how rules are inherited, how they can be overridden, and how caching affects them.
 
 > [!WARNING]
