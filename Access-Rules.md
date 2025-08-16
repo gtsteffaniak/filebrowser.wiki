@@ -1,6 +1,6 @@
 # File Browser Access Control Rules
 
-> [!INFO]
+> [!NOTE]
 > Requires version 0.8.0 or greater
 
 
