@@ -35,12 +35,6 @@ When creating or editing a share link, you can configure the following options:
 
 Share links can be edited after they are created. Users can edit their own share links, and administrators have the ability to edit any share link on the system. This allows you to change the password, expiration date, or any other share option after it has been created.
 
-## Share Expiration
-
-By default, share links are permanent. However, you can set an expiration time in seconds, minutes, hours, or days. Once a share link expires, it can no longer be used to access the content.
-
-Expired shares are automatically removed from the system during startup. If you want to keep an expired share in your list of shares (for example, to easily re-enable it later), you can enable the "Keep After Expiration" option when creating or editing the share.
-
 ## Public Access
 
 Shared links are accessible via the `/public/share/{hash}` URL, where `{hash}` is the unique identifier for the share.
@@ -48,3 +42,9 @@ Shared links are accessible via the `/public/share/{hash}` URL, where `{hash}` i
 ### Downloading Files
 
 To download files from a share, you can use the `/public/dl` endpoint with the `files` query parameter. The `files` parameter should be a `||`-separated list of file paths relative to the shared directory.
+
+## Share Expiration
+
+By default, share links are permanent. However, you can set an expiration time in seconds, minutes, hours, or days. Once a share link expires, it can no longer be used to access the content.
+
+Expired shares are automatically removed from the system during startup. If you want to keep an expired share in your list of shares (for example, to easily re-enable it later), you can enable the "Keep After Expiration" option when creating or editing the share.
