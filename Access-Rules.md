@@ -21,10 +21,6 @@ The Directory-level Access control is managed through a system of "allow" and "d
 
 The more specific a rule is, the higher its precedence. This means a rule on a subdirectory will always override a rule on its parent directory.
 
-### Deny Rules Take Precedence
-
-If a user is on a "deny" list for a specific path, they will be denied access, even if they are on an "allow" list for the same path. This is the highest-priority rule. However, allow rules can override deny rules if they are more narrowly scoped. See below.
-
 ### Allow Rules as Whitelists
 
 If a path has **any** "allow" rules, it functions as a whitelist. This means that for a user to gain access, they *must* be on the "allow" list. Any user not on the "allow" list will be denied access, unless they are also on a "deny" list (in which case they are still denied).
