@@ -22,6 +22,7 @@ When creating or editing a share link, you can configure the following options:
 -   **Disable Thumbnails:** Do not generate image thumbnails for the shared files.
 -   **Max Bandwidth:** Limit the bandwidth for downloading the shared content.
 -   **Share Theme:** Choose a specific theme for the share page.
+-   **Share Color:** The primary color that will be used when viewing the the share
 -   **Keep After Expiration:** By default, expired links are deleted. Enable this option to keep the share link in your list even after it has expired.
 
 ## How to Create a Share
