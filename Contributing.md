@@ -30,6 +30,9 @@ Release automation happens via GitHub actions. These actions happen in these for
    - Every branch has unit tests that ensure code compiles and passes basic tests
    - Every branch has linting -- meaning automatic code checks to ensure standards are being met.
    - Pull Requests and releases must pass "playwright test". These are integration tests that test functionality in the UI automatically -- such as creating users, viewing files, moving files, etc.
+
+<img width="1492" height="888" alt="image" src="https://github.com/user-attachments/assets/5126c68d-fcec-4a8b-967d-2622f0a98f5f" />
+
 1. Automated releases
    - `stable/vX.X.X` and `beta/vX.X.X` branches automatically generate releases, which are found on Git Hub, these releases automatically get binary files added based on goreleaser configuration.
    - `main` branch does a simple `latest` docker image update -- which will build and tag the `latest` docker image using whatever is the latest beta tag (for right now, there are no stable tags).
