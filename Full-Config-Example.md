@@ -33,7 +33,9 @@ server:
     - path: "/relative/or/absolute/path"  # file system path. (Can be relative)  validate:required
       name: "backend"                     # display name
       config:
-        indexingIntervalMinutes: 0        # optional manual overide interval in seconds to re-index the source
+        private: false                    # designate as source as private -- currently just means no sharing permitted.
+        disabled: false                   # disable the source, this is useful so you don't need to remove it from the config file
+        indexingIntervalMinutes: 0        # optional manual overide interval in minutes to re-index the source
         disableIndexing: false            # disable the indexing of this source
         maxWatchers: 0                    # number of concurrent watchers to use for this source, currently not supported
         neverWatchPaths: []
@@ -52,8 +54,8 @@ server:
         defaultUserScope: "/"             # default "/" should match folders under path
         defaultEnabled: false             # should be added as a default source for new users?
         createUserDir: false              # create a user directory for each user
-  externalUrl: ""                         # used by share links if set
-  internalUrl: ""                         # used by integrations if set, this is the url that an integration service will use to communicate with filebrowser
+  externalUrl: ""                         # used by share links if set (eg. http://mydomain.com)
+  internalUrl: ""                         # used by integrations if set, this is the base domain that an integration service will use to communicate with filebrowser (eg. http://localhost:8080)
   cacheDir: "tmp"                         # path to the cache directory, used for thumbnails and other cached files
   maxArchiveSize: 50                      # max pre-archive combined size of files/folder that are allowed to be archived (in GB)
 auth:
@@ -104,9 +106,63 @@ frontend:
   disableNavButtons: false                # disable the nav buttons in the sidebar
   styling:
     customCSS: ""                         # if a valid path to a css file is provided, it will be applied for all users. (eg. "reduce-rounded-corners.css")
-    lightBackground: "white"              # specify a valid CSS color property value to use as the background color in light mode
+    lightBackground: "#f5f5f5"            # specify a valid CSS color property value to use as the background color in light mode
     darkBackground: "#141D24"             # Specify a valid CSS color property value to use as the background color in dark mode
     customThemes:                         # A list of custom css files that each user can select to override the default styling. if "default" is key name then it will be the default option.
+      alternative:
+        description: Reduce rounded corners
+        css: |-
+          .card,
+                                          #listingView.gallery .item,
+                                          #listingView.normal .item,
+          .button,
+          button,
+          .button-action,
+          .input,
+          input,
+                                          #listingView.gallery .item img,
+                                          #listingView .item img,
+          .sizeInputWrapper,
+          .sizeInput,
+                                          #search-input,
+          .floating-tooltip,
+          .settings-items>.item,
+          .button-group {
+              border-radius: 0.25em !important;
+          }
+
+                                          #listingView.compact .header {
+              border-bottom-left-radius: 0 !important;
+              border-bottom-right-radius: 0 !important;
+          }
+
+                                          #listingView.list .item:last-child,
+                                          #results {
+              border-bottom-left-radius: 0.25em !important;
+              border-bottom-right-radius: 0.25em !important;
+          }
+
+                                          #listingView.list .item:first-child {
+              border-top-left-radius: 0.25em !important;
+              border-top-right-radius: 0.25em !important;
+          }
+
+                                          #breadcrumbs ul li:last-child a {
+              border-top-right-radius: 0.25em !important;
+              border-bottom-right-radius: 0.25em !important;
+          }
+                                          #breadcrumbs ul li:first-child a {
+              border-top-left-radius: 0.25em !important;
+              border-bottom-left-radius: 0.25em !important;
+          }
+
+          .button-group button {
+              border-radius: 0 !important;
+          }
+
+          .icon {
+              border-radius: 0.1em !important;
+          }
       default:
         description: The default theme
         css: ""
@@ -153,6 +209,7 @@ userDefaults:
   disableOfficePreviewExt: ""             # deprecated: use disablePreviewExt instead
   disableOnlyOfficeExt: ""                # list of file extensions to disable onlyoffice editor for
   customTheme: ""                         # Name of theme to use chosen from custom themes config.
+  showSelectMultiple: false               # show select multiple files on desktop
 integrations:
   office:                                 #  validate:omitempty
     url: ""                               # The URL to the OnlyOffice Document Server, needs to be accessible to the user.  validate:required
