@@ -3,7 +3,6 @@
 > [!NOTE]
 > Requires version 0.8.0 or greater
 
-
 This document explains how access control rules work in FileBrowser Quantum, including how rules are inherited, how they can be overridden, and how caching affects them.
 
 > [!WARNING]
@@ -23,7 +22,10 @@ The more specific a rule is, the higher its precedence. This means a rule on a s
 
 ### Allow Rules as Whitelists
 
-If a path has **any** "allow" rules, it functions as a whitelist. This means that for a user to gain access, they *must* be on the "allow" list. Any user not on the "allow" list will be denied access, unless they are also on a "deny" list (in which case they are still denied).
+Since a source is granted via user settings, the assumption is that a user with a source scope should have some form of access to the source. So, allow rules actually override a deny rule because of this and the access management defaults to "allow" if no rules are found.
+
+> [!NOTE]
+> OIDC use case may differ. Currently (v0.8.1) OIDC sources cannot be granted per-user or per-group at login, but [this feature](https://github.com/gtsteffaniak/filebrowser/issues/824) is coming. For now, a workaround is to add a denyAll rule to the root of a source and permit the user/group using access rules.
 
 ## Examples
 
