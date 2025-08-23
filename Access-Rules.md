@@ -40,12 +40,11 @@ Since a source is granted via user settings, the assumption is that a user with 
 -   **Rule 2:** Allow user `graham` access to `/subpath`.
 -   **Result:** `graham` can only access the `/subpath` directory and its subdirectories. Access to all other directories is denied.
 
-### Example 3: Allow Rule as a Whitelist
+### Example 3: Deny All rule as blacklist
 
--   **Rule:** Allow user `bob` access to `/vip`.
+-   **Rule:** `denyAll` access to `/vip`.
 -   **Result:**
-    -   `bob` can access `/vip`.
-    -   Any other user (e.g., `alice`) will be **denied** access to `/vip` because they are not on the allow list.
+    -   no users can access `/vip` unless you add an allow rule for a specific user (overrides any deny)
 
 ## Caching
 
@@ -54,4 +53,4 @@ To improve performance, access control decisions are cached.
 -   **Cache Period:** Rules are cached for **1 minute**.
 -   **Manual Cache Clearing:** The cache is automatically cleared whenever a rule is created, updated, or deleted. This ensures that changes to rules are reflected immediately.
 
-This caching mechanism means that for up to a minute after a rule change, old permissions might still be in effect if the cache hasn't been cleared manually by another rule change.
+This caching mechanism means that for up to a minute after a rule change, old permissions might still be in effect if the cache hasn't been cleared manually by another rule change. However, if this occurs its the result of an issue and a github issue should be raised. All rule changes should apply immedietly.
