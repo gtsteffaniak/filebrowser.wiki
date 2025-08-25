@@ -138,6 +138,7 @@ auth:
       logoutRedirectUrl: ""          # if provider logout url is provided, filebrowser will also redirect to logout url. Custom logout query params are respected.
       createUser: true               # create user if it does not exist
       adminGroup: "authentik Admins" # if set, OIDC will manage whether a user is `admin` or not.
+      groupsClaim: "groups"          # the JSON field name to read groups from. Default is "groups"
 ```
 
 > [!TIP]
@@ -164,6 +165,7 @@ Note, if you have a non-default baseURL defined in your filebrowser config or pr
           - https://files.example.com/api/auth/oidc/callback
         userinfo_signing_algorithm: none
         token_endpoint_auth_method: client_secret_basic
+
 ```
 ## Advanced Index config example
 
