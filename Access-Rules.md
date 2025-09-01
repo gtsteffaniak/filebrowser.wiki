@@ -1,7 +1,7 @@
 # File Browser Access Control Rules
 
 > [!NOTE]
-> Access Rules do not apply to shares.
+> Access rules do not apply to shares.
 
 This document explains how access control rules work in FileBrowser Quantum, including how rules are inherited, how they can be overridden, and how caching affects them.
 
