@@ -249,10 +249,12 @@ server:
 
 The easiest way to troubleshoot OnlyOffice issues is to enable the built-in debug mode:
 
-1. **Navigate to Profile Settings** → **OnlyOffice Debug Mode**
+1. **Navigate to Profile Settings** → **File Viewer Options** → **Enable OnlyOffice Debug Mode**
 2. **Toggle "Debug OnlyOffice Editor"** to ON
 3. **Open any document** with OnlyOffice editor
 4. **View the debug tooltip** that appears automatically
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/5c26b33d-1483-462f-8ad1-529cbbeac21d" />
 
 The debug mode provides:
 - **Real-time trace** of the integration process
