@@ -3,7 +3,7 @@
 > [!NOTE]
 > Access rules do not apply to shares.
 
-This document explains how access control rules work in FileBrowser Quantum, including how rules are inherited, how they can be overridden, and how caching affects them.
+This document explains how access control rules work in FileBrowser Quantum, including how rules are inherited and how they can be overridden.
 
 > [!WARNING]
 > FileBrowser Quantum access rules differ entirely from those in the original FileBrowser, and the rules do not carry over and need to be recreated if migrating from the OG filebrowser.
@@ -30,7 +30,7 @@ The more specific a rule is, the higher its precedence. This means a rule on a s
 
 ### Allow Rules take priority
 
-Since a source is granted via user settings, the assumption is that a user with a source scope should have some form of access to the source. So, allow rules actually override a deny rule because of this, and the access management defaults to "allow" if no rules are found and `denyByDefault` is not set to true.
+Allow rules override deny rules.
 
 ## Examples
 
@@ -50,12 +50,3 @@ Since a source is granted via user settings, the assumption is that a user with 
 -   **Rule:** `denyAll` access to `/vip`.
 -   **Result:**
     -   no users can access `/vip` unless you add an allow rule for a specific user (overrides any deny)
-
-## Caching
-
-To improve performance, access control decisions are cached.
-
--   **Cache Period:** Rules are cached for **1 minute**.
--   **Manual Cache Clearing:** The cache is automatically cleared whenever a rule is created, updated, or deleted. This ensures that changes to rules are reflected immediately.
-
-This caching mechanism means that for up to a minute after a rule change, old permissions might still be in effect if the cache hasn't been cleared manually by another rule change. However, if this occurs its the result of an issue and a github issue should be raised. All rule changes should apply immedietly.
