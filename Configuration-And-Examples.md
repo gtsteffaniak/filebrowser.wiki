@@ -167,8 +167,6 @@ Note, if you have a non-default baseURL defined in your filebrowser config or pr
         token_endpoint_auth_method: client_secret_basic
 
 ```
-## Advanced Index config example
-
 
 ## Frontend Configuration Example
 
