@@ -2,6 +2,14 @@
 
 The most significant feature is the index, this document intends to demystify how it works so you can understand how to ensure your index closely matches the current state of your filesystem.
 
+What uses the index:
+
+* Search
+* Folder sizes
+* Folder previews
+* Embedded media previews
+* Source size and info stats
+
 ## How does the index work?
 
 The approach used by this repo includes filesystem watchers that periodically scan the directory tree for changes. By default, this uses a smart scan strategy, but you can also configure a set interval in your config file.
