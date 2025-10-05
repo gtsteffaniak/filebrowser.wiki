@@ -1,4 +1,3 @@
-# FileBrowser Initialization Scripts
 
 ## Overview
 
