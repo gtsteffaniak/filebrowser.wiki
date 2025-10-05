@@ -22,10 +22,17 @@ The initialization scripts:
 
 FileBrowser's login API accepts credentials via:
 
-**Query Parameter + Header:**
+**Header + Query Parameter:**
 ```bash
 curl -H "X-Password: ${PASSWORD}" \
-  "http://localhost:8080/api/auth/login?username=${USERNAME}"
+  "${FILEBROWSER_URL}/api/auth/login?username=${USERNAME}"
+```
+
+**For TOTP/2FA:**
+```bash
+curl -H "X-Password: ${PASSWORD}" \
+     -H "X-Secret: ${TOTP_CODE}" \
+  "${FILEBROWSER_URL}/api/auth/login?username=${USERNAME}"
 ```
 
 **Response:**
@@ -36,7 +43,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...  # JWT token (200 OK)
 **Using the Token:**
 ```bash
 curl -H "Authorization: Bearer ${TOKEN}" \
-  http://localhost:8080/api/users
+  ${FILEBROWSER_URL}/api/users
 ```
 
 ## Init Script (Linux / Docker Compose)
@@ -116,12 +123,21 @@ create_user() {
         -H "Authorization: Bearer ${token}" \
         -H "Content-Type: application/json" \
         -d "{
-            \"username\": \"${username}\",
-            \"password\": \"${password}\",
-            \"permissions\": {
-                \"admin\": ${is_admin},
-                \"modify\": true,
-                \"share\": false
+            \"which\": [],
+            \"data\": {
+                \"username\": \"${username}\",
+                \"password\": \"${password}\",
+                \"loginMethod\": \"password\",
+                \"permissions\": {
+                    \"admin\": ${is_admin},
+                    \"modify\": true,
+                    \"share\": true,
+                    \"create\": true,
+                    \"rename\": true,
+                    \"delete\": true,
+                    \"download\": true
+                },
+                \"scopes\": []
             }
         }" \
         "${FILEBROWSER_URL}/api/users")
@@ -131,11 +147,12 @@ create_user() {
     if [ "$http_code" -eq 201 ]; then
         echo "User ${username} created successfully"
         return 0
-    elif [ "$http_code" -eq 409 ]; then
-        echo "User ${username} already exists"
+    elif [ "$http_code" -eq 409 ] || [ "$http_code" -eq 500 ]; then
+        echo "User ${username} already exists or conflicts"
         return 0
     else
         echo "WARNING: Failed to create user ${username} (HTTP ${http_code})"
+        echo "$response" | head -n-1
         return 1
     fi
 }
@@ -163,10 +180,8 @@ main() {
     create_user "$TOKEN" "demo" "demo123" false
     create_user "$TOKEN" "viewer" "viewer123" false
     
-    # Example: Additional API calls can be added here
-    # - Update settings: POST /api/settings
-    # - Create shares: POST /api/share
-    # - Configure sources: (requires restart)
+    # Note: Settings cannot be updated via API - they must be configured
+    # through the config.yaml file or environment variables before startup
     
     echo ""
     echo "Initialization complete!"
@@ -361,12 +376,12 @@ data:
       -X POST \
       -H "Authorization: Bearer ${TOKEN}" \
       -H "Content-Type: application/json" \
-      -d '{"username":"demo","password":"demo123","permissions":{"admin":false,"modify":true,"share":false}}' \
+      -d '{"which":[],"data":{"username":"demo","password":"demo123","loginMethod":"password","permissions":{"admin":false,"modify":true,"share":true,"create":true,"rename":true,"delete":true,"download":true},"scopes":[]}}' \
       "${FILEBROWSER_URL}/api/users")
     
     if [ "$HTTP_CODE" = "201" ]; then
       echo "Demo user created successfully"
-    elif [ "$HTTP_CODE" = "409" ]; then
+    elif [ "$HTTP_CODE" = "409" ] || [ "$HTTP_CODE" = "500" ]; then
       echo "Demo user already exists"
     else
       echo "WARNING: Failed to create demo user (HTTP ${HTTP_CODE})"
@@ -625,6 +640,7 @@ Create `/etc/filebrowser/env`:
 ```bash
 FILEBROWSER_ADMIN_USERNAME=admin
 FILEBROWSER_ADMIN_PASSWORD=your-secure-password
+FILEBROWSER_URL=http://localhost:8080
 ```
 
 ### Setup Commands
@@ -669,20 +685,22 @@ curl -X POST \
   -H "Authorization: Bearer ${TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "username": "newuser",
-    "password": "password123",
-    "permissions": {
-      "admin": false,
-      "modify": true,
-      "share": false,
-      "api": false
-    },
-    "scopes": [
-      {
-        "name": "/data",
-        "scope": "/"
-      }
-    ]
+    "which": [],
+    "data": {
+      "username": "newuser",
+      "password": "password123",
+      "loginMethod": "password",
+      "permissions": {
+        "admin": false,
+        "modify": true,
+        "share": true,
+        "create": true,
+        "rename": true,
+        "delete": true,
+        "download": true
+      },
+      "scopes": []
+    }
   }' \
   http://localhost:8080/api/users
 ```
@@ -694,18 +712,67 @@ curl -H "Authorization: Bearer ${TOKEN}" \
   http://localhost:8080/api/users
 ```
 
-### Update Settings
+### Get Specific User
 
 ```bash
-curl -X POST \
+# Get by ID
+curl -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/users?id=1"
+
+# Get self
+curl -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/users?id=self"
+```
+
+### Update User
+
+```bash
+curl -X PUT \
   -H "Authorization: Bearer ${TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "branding": {
-      "name": "My FileBrowser"
+    "which": ["password"],
+    "data": {
+      "password": "newpassword123"
     }
   }' \
+  "http://localhost:8080/api/users?id=1"
+```
+
+### Delete User
+
+```bash
+curl -X DELETE \
+  -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/users?id=1"
+```
+
+### Get Settings (Read-Only)
+
+**Note:** Settings cannot be updated via API. They must be configured in `config.yaml` before starting FileBrowser.
+
+```bash
+# Get all settings
+curl -H "Authorization: Bearer ${TOKEN}" \
   http://localhost:8080/api/settings
+
+# Get specific property
+curl -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/settings?property=userDefaults"
+
+# Available properties: userDefaults, frontend, auth, server, sources
+```
+
+### Get Settings as YAML
+
+```bash
+# Get full configuration with comments
+curl -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/settings/config?full=true&comments=true"
+
+# Get only non-default values
+curl -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/settings/config?full=false&comments=false"
 ```
 
 ### Create Share
@@ -716,11 +783,105 @@ curl -X POST \
   -H "Content-Type: application/json" \
   -d '{
     "path": "/shared-folder",
-    "expires": "2025-12-31T23:59:59Z",
-    "password": "sharepass123"
+    "source": "files",
+    "expire": "2025-12-31T23:59:59Z",
+    "password": "sharepass123",
+    "downloadsLimit": 10,
+    "allowUpload": false,
+    "disableFileViewer": false,
+    "disableAnonymous": false,
+    "maxBandwidth": 0,
+    "title": "My Share",
+    "description": "Shared files"
   }' \
   http://localhost:8080/api/share
 ```
+
+### List Shares
+
+```bash
+# List all shares (admin) or own shares (non-admin)
+curl -H "Authorization: Bearer ${TOKEN}" \
+  http://localhost:8080/api/shares
+```
+
+### Get Share by Path
+
+```bash
+curl -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/share?path=/shared-folder&source=files"
+```
+
+### Delete Share
+
+```bash
+curl -X DELETE \
+  -H "Authorization: Bearer ${TOKEN}" \
+  "http://localhost:8080/api/share?hash=abc123def456"
+```
+
+## Available API Endpoints
+
+### Authentication Routes
+- `POST /api/auth/login` - Login with username and password
+- `POST /api/auth/logout` - Logout current user
+- `POST /api/auth/signup` - Register new user (if signup enabled)
+- `POST /api/auth/renew` - Renew authentication token
+- `POST /api/auth/otp/generate` - Generate TOTP secret for 2FA
+- `POST /api/auth/otp/verify` - Verify TOTP code
+- `PUT /api/auth/token` - Create API key
+- `GET /api/auth/token` - Create API key
+- `DELETE /api/auth/token` - Delete API key
+- `GET /api/auth/tokens` - List API keys
+- `GET /api/auth/oidc/callback` - OIDC callback
+- `GET /api/auth/oidc/login` - OIDC login
+
+### User Routes
+- `GET /api/users` - List users or get specific user
+- `POST /api/users` - Create new user (admin only)
+- `PUT /api/users` - Update user
+- `DELETE /api/users` - Delete user (admin only)
+
+### Resource Routes
+- `GET /api/resources` - Get file/folder information
+- `DELETE /api/resources` - Delete file/folder
+- `POST /api/resources` - Create file/folder or upload
+- `PUT /api/resources` - Update/move file/folder
+- `PATCH /api/resources` - Partial update file/folder
+- `GET /api/raw` - Download raw file
+- `GET /api/preview` - Get file preview
+- `GET /api/media/subtitles` - Get media subtitles
+
+### Share Routes
+- `GET /api/shares` - List all shares
+- `GET /api/share` - Get share by path
+- `POST /api/share` - Create share
+- `DELETE /api/share` - Delete share
+- `GET /api/share/direct` - Create direct download link
+
+### Settings Routes (Read-Only)
+- `GET /api/settings` - Get system settings
+- `GET /api/settings/config` - Get settings as YAML
+
+### Access/Permissions Routes (Admin Only)
+- `GET /api/access` - Get access rules
+- `POST /api/access` - Create access rule
+- `DELETE /api/access` - Delete access rule
+- `GET /api/access/groups` - Get access groups
+- `POST /api/access/group` - Create access group
+- `DELETE /api/access/group` - Delete access group
+
+### Other Routes
+- `GET /api/search` - Search files
+- `GET /api/events` - Server-Sent Events stream
+- `GET /api/jobs/{action}/{target}` - Get job status
+- `GET /health` - Health check endpoint
+
+### Public Routes (No Authentication)
+- `GET /public/api/raw` - Public raw file download
+- `GET /public/api/preview` - Public file preview
+- `GET /public/api/resources` - Public resource info
+- `POST /public/api/resources` - Public upload (if share allows)
 
 ## Best Practices
 
@@ -731,6 +892,7 @@ curl -X POST \
 - **Use HTTPS in production** - Configure TLS certificates
 - **Limit network exposure** - Use firewalls and network policies
 - **Audit API access** - Monitor logs for unauthorized access attempts
+- **Configure settings in config.yaml** - Settings cannot be changed via API, so configure them properly before deployment
 
 ### Reliability
 
@@ -747,6 +909,49 @@ curl -X POST \
 - **Use functions** - Make scripts modular and reusable
 - **Test in staging** - Verify scripts before production deployment
 - **Keep scripts simple** - Complex logic belongs in application code
+- **Update config.yaml for settings** - Remember that settings are read-only via API
+
+## Configuration via config.yaml
+
+Since settings cannot be updated via the API, you must configure FileBrowser through the `config.yaml` file. Here's an example:
+
+```yaml
+server:
+  port: 8080
+  baseURL: /
+  database: /database/database.db
+  log: stdout
+  sources:
+    - name: files
+      path: /data
+
+auth:
+  adminUsername: admin
+  adminPassword: changeme
+  key: random-secret-key
+  tokenExpirationHours: 168
+  methods:
+    passwordAuth:
+      enabled: true
+      signup: false
+      enforcedOtp: false
+
+userDefaults:
+  permissions:
+    admin: false
+    modify: true
+    share: true
+    create: true
+    rename: true
+    delete: true
+    download: true
+  scopes: []
+
+frontend:
+  name: "FileBrowser"
+  disableExternal: false
+  files: []
+```
 
 ## Advantages of This Approach
 
@@ -847,14 +1052,17 @@ docker-compose exec filebrowser-init ls -la /scripts
 kubectl describe pod <pod-name>
 ```
 
+### Cannot Update Settings
+
+**Problem:** Trying to update settings via API
+
+**Solution:**
+Settings are read-only via the API. You must update the `config.yaml` file and restart FileBrowser for changes to take effect. This is by design to ensure configuration consistency.
+
 ## Additional Resources
 
 - [FileBrowser API Documentation](http://localhost:8080/swagger/)
 - [Docker Compose Documentation](https://docs.docker.com/compose/)
 - [Kubernetes Jobs Documentation](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
 - [Kubernetes Init Containers](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)
-
-## Contributing
-
-If you improve these init scripts or add support for additional platforms, please consider contributing back to the project.
 
