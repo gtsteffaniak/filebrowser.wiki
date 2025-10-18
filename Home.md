@@ -30,4 +30,4 @@ My ultimate vision for this free software is:
 
 None of this would be possible without creating this forked repo.
 
-Now, check out the [getting started wiki](https://github.com/gtsteffaniak/filebrowser/wiki/Getting-Started) to test it out!
+Now, check out the [getting started docs](https://filebrowserquantum.com/en/docs/getting-started/) to test it out!
