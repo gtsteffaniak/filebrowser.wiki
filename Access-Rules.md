@@ -1,1 +1,1 @@
-migrated to [Official Docs](https://filebrowserquantum.com/en/docs/access-control/)
+This page has been moved to [Official Docs](https://filebrowserquantum.com/en/docs/access-control/)
