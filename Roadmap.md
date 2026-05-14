@@ -5,7 +5,6 @@ Most up-to-date status of features can be found on the [github roadmap](https://
 
 ## Unplanned feature possibilities:
   - Add tools to the sidebar
-    - duplicate file detector.
     - bulk rename https://github.com/filebrowser/filebrowser/issues/2473
   - Activity Log
   - Comments support
