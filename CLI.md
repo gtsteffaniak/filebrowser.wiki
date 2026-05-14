@@ -1,1 +1,0 @@
-This page has been moved to [Official Docs](https://filebrowserquantum.com/en/docs/reference/cli/)
